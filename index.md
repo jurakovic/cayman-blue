@@ -49,5 +49,5 @@ footer_links:
 The theme itself is pinned to a commit:
 
 ```yaml
-remote_theme: jurakovic/cayman-blue@576d801864062160b7435fc9a58678b247bfff99
+remote_theme: jurakovic/cayman-blue@f23af76a84b20e2e4e0230656853017cf0a4bcf8
 ```
