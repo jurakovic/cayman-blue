@@ -1,0 +1,17 @@
+// The colors are custom properties, so that a site can use them, or set its own, in its CSS.
+:root {
+  // Header and footer
+  --header-bg-color-secondary: #155799;
+  --header-bg-color: #18276c;
+  --header-text-color: #ffffff;
+  --tagline-color: #c9d8ee;
+
+  // Page
+  --background-color: #ffffff;
+  --code-bg-color: #f3f6fa;
+  --text-color: #1f2937;
+  --muted-text-color: #5b6b7f;
+  --link-color: #1e6bb8;
+  --link-underline-color: rgba(30, 107, 184, 0.4);
+  --border-color: #d4dde8;
+}
