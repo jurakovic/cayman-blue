@@ -33,7 +33,7 @@ Key differences ([compare](https://github.com/jurakovic/cayman-blue/compare/mast
 
 `show_header`, `show_footer`, `show_top_bar` and `show_copy_button` can also be set in a page's front matter, for that page only.
 
-The footer of a page with a top bar also has a copyright line, with the site's `author`, or the repository's owner if it isn't set.
+The footer of a page with a top bar also has a copyright line, with the site's `author` (its `name`, if it's a map), or the repository's owner if there is none.
 
 The dark theme changes only the theme's own colors. For the colors a site adds, use the custom properties of [`_sass/colors.scss`](_sass/colors.scss), which have a value for each theme, or set dark ones the way the theme does:
 

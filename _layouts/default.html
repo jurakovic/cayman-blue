@@ -145,7 +145,13 @@
     {% if _show_footer %}
     <footer class="site-footer{% if _show_top_bar %} site-footer-row{% endif %}">
         {% if _show_top_bar %}
-        <span>© {{ site.time | date: "%Y" }} {{ site.author.name | default: site.author | default: site.github.owner_name | default: site.title | escape }}</span>
+        {% assign _author = site.author.name %}
+        {% assign _author_start = site.author | jsonify | slice: 0 %}
+        {% if _author_start == '"' %}
+          {% comment %} a plain name, not a map, which may be without a name {% endcomment %}
+          {% assign _author = site.author %}
+        {% endif %}
+        <span>© {{ site.time | date: "%Y" }} {{ _author | default: site.github.owner_name | default: site.title | escape }}</span>
         <span class="footer-links">
         {% elsif site.dark_theme %}
         <button type="button" id="toggle-theme-btn" class="toggle-theme" aria-label="Theme: auto">Theme: 🌗</button>
