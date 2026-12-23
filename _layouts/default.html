@@ -165,33 +165,28 @@
     {% if site.target_blank %}
     <script>
         function setTarget(element) {
-            // Get the current page URL without hash
-            const currentPageUrl = window.location.href.split('#')[0];
             const currentHost = window.location.host;
 
             document.querySelectorAll(`${element} a`).forEach(link => {
                 if (!link.hasAttribute('target')) {
                     const href = link.getAttribute('href');
 
-                    // Skip if it's a hash-only link like "#section"
-                    if (href && href.startsWith('#')) {
+                    // Skip if it has no href or it's a hash-only link like "#section"
+                    if (!href || href.startsWith('#')) {
                         return;
                     }
 
                     try {
                         const linkUrl = new URL(href, window.location.href);
 
-                        // Skip if it's a link to the same host
-                        if (linkUrl.host === currentHost) {
+                        // Skip mailto:, tel: and other non-web links
+                        if (linkUrl.protocol !== 'http:' && linkUrl.protocol !== 'https:') {
                             return;
                         }
 
-                        // Skip if it's a link to current page with hash
-                        if (href.includes('#')) {
-                            const linkWithoutHash = linkUrl.href.split('#')[0];
-                            if (linkWithoutHash === currentPageUrl) {
-                                return;
-                            }
+                        // Skip if it's a link to the same host
+                        if (linkUrl.host === currentHost) {
+                            return;
                         }
                     } catch (e) {
                         // Invalid URL (rare cases, like malformed href), skip safely
