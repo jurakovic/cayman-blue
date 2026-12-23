@@ -1,0 +1,15 @@
+<div class="top-bar">
+    <a href="{{ '/' | relative_url }}" class="site-name">{{ site.title | default: site.github.repository_name | escape }}</a>
+    {% if site.nav.size > 0 %}
+    <nav class="top-bar-nav" aria-label="Site">
+        {% include nav-links.html %}
+    </nav>
+    {% endif %}
+    {% if site.dark_theme %}
+    <button type="button" id="toggle-theme-btn" class="icon-btn theme-btn" title="Theme: auto" aria-label="Theme: auto">
+        {% include icon.html name="light" %}
+        {% include icon.html name="dark" %}
+        {% include icon.html name="auto" %}
+    </button>
+    {% endif %}
+</div>

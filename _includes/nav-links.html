@@ -1,0 +1,16 @@
+<ul>
+    {% assign _page_path = page.url | strip_index | remove: ".html" %}
+    {% for link in site.nav %}
+    {% assign _link_path = link.url | strip_index | remove: ".html" %}
+    {% assign _link_end = _link_path | slice: -1 %}
+    {% assign _page_start = _page_path | slice: 0, _link_path.size %}
+    {% assign _current = nil %}
+    {% if _link_path == _page_path %}
+      {% assign _current = "page" %}
+    {% elsif _link_path != "/" and _link_end == "/" and _link_path == _page_start %}
+      {% comment %} a section, such as /docs/ for /docs/setup.html {% endcomment %}
+      {% assign _current = "true" %}
+    {% endif %}
+    <li><a href="{{ link.url | relative_url }}"{% if _current %} aria-current="{{ _current }}"{% endif %}>{{ link.title | escape }}{% if link.url contains "://" %}{% include icon.html name="external" %}{% endif %}</a></li>
+    {% endfor %}
+</ul>

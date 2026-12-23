@@ -3,6 +3,8 @@
   #skip-to-content,
   .btn,
   .copy-btn,
+  .top-bar,
+  .page-actions,
   .site-footer {
     display: none;
   }
@@ -16,9 +18,16 @@
     color: var(--muted-text-color);
   }
 
+  .page-intro,
   .main-content {
     max-width: none;
+  }
 
+  .page-intro {
+    margin-bottom: 1.25rem;
+  }
+
+  .main-content {
     h1,
     h2,
     h3,

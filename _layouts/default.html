@@ -85,7 +85,33 @@
     {% else %}
       {% assign _show_header = true %}
     {% endif %}
-    {% if _show_header %}
+    {% if page.show_top_bar != nil %}
+      {% assign _show_top_bar = page.show_top_bar %}
+    {% else %}
+      {% assign _show_top_bar = site.show_top_bar %}
+    {% endif %}
+    {% if _show_top_bar %}
+    <header role="banner">
+        {% include top-bar.html %}
+        {% if _show_header %}
+        <div class="page-intro">
+            <h1 class="project-name">{{ page.title | default: site.title | default: site.github.repository_name }}</h1>
+            <p class="project-tagline">{{ page.description | default: site.description | default: site.github.project_tagline }}</p>
+            {% if site.github.is_project_page or site.show_downloads %}
+            <div class="page-actions">
+                {% if site.github.is_project_page %}
+                <a href="{{ site.github.repository_url }}" class="btn btn-primary">{% include icon.html name="code" %}View on GitHub</a>
+                {% endif %}
+                {% if site.show_downloads %}
+                <a href="{{ site.github.zip_url }}" class="btn download-btn">Download .zip</a>
+                <a href="{{ site.github.tar_url }}" class="btn download-btn">Download .tar.gz</a>
+                {% endif %}
+            </div>
+            {% endif %}
+        </div>
+        {% endif %}
+    </header>
+    {% elsif _show_header %}
     <header class="page-header" role="banner">
         <h1 class="project-name">{{ page.title | default: site.title | default: site.github.repository_name }}</h1>
         <p class="project-tagline">{{ page.description | default: site.description | default: site.github.project_tagline }}</p>
@@ -111,8 +137,11 @@
       {% assign _show_footer = true %}
     {% endif %}
     {% if _show_footer %}
-    <footer class="site-footer">
-        {% if site.dark_theme %}
+    <footer class="site-footer{% if _show_top_bar %} site-footer-row{% endif %}">
+        {% if _show_top_bar %}
+        <span>© {{ site.time | date: "%Y" }} {{ site.author.name | default: site.author | default: site.github.owner_name | default: site.title | escape }}</span>
+        <span class="footer-links">
+        {% elsif site.dark_theme %}
         <button type="button" id="toggle-theme-btn" class="toggle-theme" aria-label="Theme: auto">Theme: 🌗</button>
         {% endif %}
         {% if site.footer_links %}
@@ -125,17 +154,27 @@
         ·
         <a href="{{ site.github.repository_url }}">GitHub</a>
         {% endif %}
+        {% if _show_top_bar %}
+        </span>
+        {% endif %}
     </footer>
     {% endif %}
     {% if site.dark_theme %}
     <script>
         // the theme itself is loaded and applied in the head
         const themeBtn = document.getElementById("toggle-theme-btn");
+        {% unless _show_top_bar %}
         const themeIcons = { light: '☀️', dark: '🌙', auto: '🌗' };
+        {% endunless %}
 
         function updateTheme() {
             if (themeBtn) {
+                {% if _show_top_bar %}
+                // the stylesheet shows the icon of the theme
+                themeBtn.title = 'Theme: ' + currentTheme;
+                {% else %}
                 themeBtn.textContent = 'Theme: ' + themeIcons[currentTheme];
+                {% endif %}
                 themeBtn.setAttribute('aria-label', 'Theme: ' + currentTheme);
             }
 
@@ -149,7 +188,7 @@
             updateTheme();
         }
 
-        if (themeBtn) // if footer not hidden
+        if (themeBtn) // if in the top bar, or in a footer that isn't hidden
             themeBtn.addEventListener('click', toggleTheme);
 
         // show the saved theme on the button and announce it on page load

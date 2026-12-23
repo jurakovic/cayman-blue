@@ -22,14 +22,18 @@ Key differences ([compare](https://github.com/jurakovic/cayman-blue/compare/mast
 |--------|------|---------|-------------|
 | `show_header` | Boolean | `true` | Controls visibility of the page header |
 | `show_footer` | Boolean | `true` | Controls visibility of the page footer |
+| `show_top_bar` | Boolean | `false` | Replaces the page header and footer with a slim bar with the site's title and the `nav` links, a left-aligned page title below it (hidden by `show_header: false`; the bar stays) and a one-row footer |
+| `nav` | Array | `[]` | The links in the top bar, each with a `title` and a `url` (see the example below). The link to the current page is highlighted, and so is that to a section, such as `/docs/`, on the pages below it |
 | `show_copy_button` | Boolean | `true` | Controls visibility of the copy button on code blocks. Browsers allow copying only on `https` sites and `localhost`, so elsewhere there is none |
-| `dark_theme` | Boolean | `false` | Enables a dark theme and a button in the footer that switches between light, dark and auto (the system's setting) |
+| `dark_theme` | Boolean | `false` | Enables a dark theme and a button in the footer, or in the top bar if there is one, that switches between light, dark and auto (the system's setting) |
 | `footer_links` | Array | "Projects" and "GitHub" | The links in the footer, each with a `title` and a `url` (see the example below); `[]` shows none |
-| `target_blank` | Array | `[]` | Controls which links open in new tab* (`target="_blank"`). Values: `header`, `main`, `footer` |
+| `target_blank` | Array | `[]` | Controls which links open in new tab* (`target="_blank"`). Values: `header` (with the top bar), `main`, `footer` |
 
 > \* Links that point to the same host will always open in the same tab, as do `mailto:`, `tel:` and other non-web links
 
-`show_header`, `show_footer` and `show_copy_button` can also be set in a page's front matter, for that page only.
+`show_header`, `show_footer`, `show_top_bar` and `show_copy_button` can also be set in a page's front matter, for that page only.
+
+The footer of a page with a top bar also has a copyright line, with the site's `author`, or the repository's owner if it isn't set.
 
 The dark theme changes only the theme's own colors. For the colors a site adds, use the custom properties of [`_sass/colors.scss`](_sass/colors.scss), which have a value for each theme, or set dark ones the way the theme does:
 
@@ -60,6 +64,12 @@ description: My site description
 remote_theme: jurakovic/cayman-blue
 show_header: true
 show_footer: true
+show_top_bar: true
+nav:
+  - title: Home
+    url: /
+  - title: Docs
+    url: /docs/
 show_copy_button: true
 dark_theme: true
 footer_links:

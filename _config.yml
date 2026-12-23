@@ -3,3 +3,10 @@ description: Cayman Blue is a fork of Cayman, a clean, responsive theme for GitH
 show_downloads: true
 google_analytics:
 theme: jekyll-theme-cayman-blue
+nav:
+  - title: Home
+    url: /
+  - title: Another page
+    url: /another-page.html
+  - title: GitHub
+    url: https://github.com/jurakovic/cayman-blue

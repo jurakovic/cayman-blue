@@ -1,0 +1,223 @@
+// The header and the footer of a page with a top bar.
+.top-bar {
+  display: flex;
+  align-items: center;
+  column-gap: 1.25rem;
+  padding: 0 1.5rem;
+  color: var(--header-text-color);
+  background-color: var(--header-bg-color);
+  background-image: linear-gradient(120deg, var(--header-bg-color-secondary), var(--header-bg-color));
+
+  @include small {
+    flex-wrap: wrap;
+    column-gap: 0.5rem;
+    padding: 0 1rem;
+  }
+}
+
+.site-name {
+  flex: none;
+  max-width: 50%;
+  margin: 0.5rem auto 0.5rem 0;
+  overflow: hidden;
+  font-weight: bold;
+  line-height: 2.5rem; // With the margins, the bar's height.
+  color: inherit;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+
+  &::before {
+    display: inline-block;
+    width: 0.85rem;
+    height: 0.85rem;
+    margin: 0 0.6rem 0 0.2rem;
+    vertical-align: -0.1em;
+    content: "";
+    background-color: var(--tagline-color);
+    border-radius: 0.2rem;
+    transform: rotate(45deg);
+  }
+
+  &:hover {
+    text-decoration: none;
+  }
+
+  @include small {
+    flex: 1; // Leaves the buttons their place in the row, also with a long name.
+    max-width: none;
+  }
+}
+
+.top-bar-nav {
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: 1.25rem;
+    padding: 0;
+    margin: 0;
+    list-style: none;
+  }
+
+  a {
+    position: relative;
+    display: block;
+    margin: 0.5rem 0;
+    line-height: 2.5rem;
+    color: inherit;
+    opacity: 0.82;
+
+    &:hover,
+    &:focus-visible,
+    &[aria-current] {
+      text-decoration: none;
+      opacity: 1;
+    }
+
+    // At the bar's edge.
+    &[aria-current]::after {
+      position: absolute;
+      right: 0;
+      bottom: -0.5rem;
+      left: 0;
+      height: 3px;
+      content: "";
+      background-color: var(--header-accent-color);
+    }
+  }
+
+  .inline-icon {
+    width: 0.8em;
+    height: 0.8em;
+    margin-left: 0.3em;
+    vertical-align: 0;
+  }
+
+  @include small {
+    order: 1; // A row of its own, below the name and the buttons.
+    width: 100%;
+    padding-bottom: 0.25rem;
+
+    a {
+      margin: 0;
+    }
+
+    a[aria-current]::after {
+      bottom: 0;
+    }
+  }
+}
+
+.icon-btn {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  padding: 0;
+  font-size: 1.25rem; // For the icon, which is 1.1 times this.
+  color: inherit;
+  background-color: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 0.4rem;
+
+  &:hover {
+    background-color: rgba(255, 255, 255, 0.2);
+  }
+
+  @include small {
+    width: 2.5rem;
+    height: 2.5rem;
+  }
+}
+
+// Shows only the icon of the current theme, which the root element has before the first paint.
+.theme-btn .inline-icon {
+  display: none;
+}
+
+@each $theme in light, dark, auto {
+  :root[data-theme="#{$theme}"] .theme-btn .inline-icon-#{$theme} {
+    display: block;
+  }
+}
+
+.page-intro {
+  @include column($padding-bottom: 0);
+
+  word-wrap: break-word;
+
+  .project-name {
+    font-size: 2rem;
+  }
+
+  .project-tagline {
+    margin: 0.25rem 0 0;
+    font-size: 1rem;
+    color: var(--muted-text-color);
+  }
+
+  // A line as wide as the text, without the paddings.
+  &::after {
+    display: block;
+    margin-top: 1.25rem;
+    content: "";
+    border-bottom: 1px solid var(--border-color);
+
+    @include small {
+      display: none;
+    }
+  }
+
+  .btn {
+    display: flex;
+    gap: 0.5em;
+    align-items: center;
+    justify-content: center;
+    margin: 0;
+    color: var(--link-color);
+    background-color: transparent;
+    border-color: var(--border-color);
+
+    &:hover {
+      background-color: var(--code-bg-color);
+    }
+  }
+
+  .btn-primary {
+    font-weight: bold;
+    color: var(--background-color);
+    background-color: var(--link-color);
+    border-color: var(--link-color);
+
+    &:hover {
+      background-color: var(--link-color);
+      filter: brightness(0.9);
+    }
+
+    &:focus-visible {
+      outline-color: var(--link-color); // The text's color is the page's own.
+    }
+  }
+}
+
+.page-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.25rem;
+}
+
+.site-footer-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1rem;
+  justify-content: space-between;
+  padding: 0.75rem 1.5rem;
+
+  @include small {
+    flex-direction: column-reverse;
+    align-items: center;
+    padding: 0.75rem 1rem;
+  }
+}
