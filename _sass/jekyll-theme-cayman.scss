@@ -435,3 +435,6 @@ a:focus-visible,
     margin-right: 0.5rem;
   }
 }
+
+// Last, to override the rules above.
+@import "print";

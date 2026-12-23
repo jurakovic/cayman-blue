@@ -1,0 +1,58 @@
+// The light colors on paper come from colors.scss, which sets the dark ones only for screens.
+@media print {
+  #skip-to-content,
+  .btn,
+  .site-footer {
+    display: none;
+  }
+
+  .page-header {
+    color: var(--text-color);
+    background: none;
+  }
+
+  .project-tagline {
+    color: var(--muted-text-color);
+  }
+
+  .main-content {
+    max-width: none;
+
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6 {
+      break-after: avoid;
+    }
+
+    pre,
+    tr,
+    img {
+      break-inside: avoid;
+    }
+
+    // Paper doesn't scroll.
+    pre,
+    .table-wrapper {
+      overflow: visible;
+    }
+
+    pre,
+    pre > code {
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
+
+    // Line numbers don't wrap, and start next to the first line also when a line of the code wraps.
+    .lineno {
+      white-space: pre;
+      overflow-wrap: normal;
+    }
+
+    .highlight td {
+      vertical-align: top;
+    }
+  }
+}

@@ -13,6 +13,7 @@ Key differences ([compare](https://github.com/jurakovic/cayman-blue/compare/mast
 - changed `<title>` tag (page and site title, without repository description)
 - added favicon (non-customizable)
 - changed footer content (the links are configurable)
+- added print styles (light colors, no header background, buttons or footer, code that wraps)
 - added new configuration options (see below)
 
 ### Configuration Options
