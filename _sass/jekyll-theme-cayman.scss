@@ -152,8 +152,8 @@ a:focus-visible,
 }
 
 .project-tagline {
+  margin-top: 0.83em;
   margin-bottom: 2rem;
-  font-weight: normal;
   opacity: 0.7;
 
   @include large {
@@ -302,6 +302,15 @@ a:focus-visible,
       margin-bottom: 0;
       word-break: normal;
     }
+
+    // A code block with line numbers is a table too.
+    .table-wrapper {
+      margin-bottom: 0;
+    }
+
+    table {
+      width: auto;
+    }
   }
 
   pre code,
@@ -342,16 +351,19 @@ a:focus-visible,
     }
   }
 
-  table {
-    display: block;
-    width: 100%;
-    overflow: auto;
-    word-break: normal;
-    word-break: keep-all; // For Firefox to horizontally scroll wider tables.
+  // The layout puts every table in one.
+  .table-wrapper {
+    margin-bottom: 1rem;
+    overflow-x: auto;
     -webkit-overflow-scrolling: touch;
+  }
+
+  table {
+    width: 100%;
 
     th {
       font-weight: bold;
+      background-color: $code-bg-color;
     }
 
     th,
