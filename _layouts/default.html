@@ -30,11 +30,13 @@
     {% if site.dark_theme %}
     <script src="https://cdn.jsdelivr.net/npm/darkreader@4.9.34/darkreader.min.js"></script>
     <script>
-        DarkReader.auto({
-            brightness: 100,
-            contrast: 90,
-            sepia: 5
-        });
+        if (window.DarkReader) { // may be blocked or fail to load
+            DarkReader.auto({
+                brightness: 100,
+                contrast: 90,
+                sepia: 5
+            });
+        }
     </script>
     {% endif %}
 </head>
@@ -88,38 +90,71 @@
         const themeBtn = document.getElementById("toggle-theme-btn");
         const themeStates = ['light', 'dark', 'auto'];
         const lsKey = 'currentTheme';
-        let currentTheme = localStorage.getItem(lsKey) ? parseInt(localStorage.getItem(lsKey), 10) : 2;
+        let currentTheme = loadTheme();
 
-        function updateTheme() {
-            const theme = themeStates[currentTheme];
-
-            if (theme === 'light') {
-                DarkReader.disable();
-                themeBtn.style.color = '#2a2c2e';
-                themeBtn.style.backgroundColor = 'white';
-                themeBtn.innerHTML = 'Theme: ☀️';
-            } else if (theme === 'dark') {
-                DarkReader.enable({
-                    brightness: 100,
-                    contrast: 90,
-                    sepia: 5
-                });
-                themeBtn.innerHTML = 'Theme: 🌙';
-            } else if (theme === 'auto') {
-                DarkReader.auto({
-                    brightness: 100,
-                    contrast: 90,
-                    sepia: 5
-                });
-                themeBtn.innerHTML = 'Theme: 🌗';
+        function loadTheme() {
+            let value = null;
+            try {
+                value = localStorage.getItem(lsKey);
+            } catch (e) {
+                // storage is blocked, use the default theme
             }
 
-            document.dispatchEvent(new CustomEvent('themechange', { detail: { theme } }));
+            if (themeStates.includes(value))
+                return value;
+
+            // before names were saved, the value was an index into themeStates
+            if (/^[0-2]$/.test(value))
+                return themeStates[Number(value)];
+
+            return 'auto';
+        }
+
+        function saveTheme(theme) {
+            try {
+                localStorage.setItem(lsKey, theme);
+            } catch (e) {
+                // storage is blocked, the choice lasts only for this page
+            }
+        }
+
+        function updateTheme() {
+            if (currentTheme === 'light') {
+                if (window.DarkReader)
+                    DarkReader.disable();
+                if (themeBtn) {
+                    themeBtn.style.color = '#2a2c2e';
+                    themeBtn.style.backgroundColor = 'white';
+                    themeBtn.innerHTML = 'Theme: ☀️';
+                }
+            } else if (currentTheme === 'dark') {
+                if (window.DarkReader) {
+                    DarkReader.enable({
+                        brightness: 100,
+                        contrast: 90,
+                        sepia: 5
+                    });
+                }
+                if (themeBtn)
+                    themeBtn.innerHTML = 'Theme: 🌙';
+            } else if (currentTheme === 'auto') {
+                if (window.DarkReader) {
+                    DarkReader.auto({
+                        brightness: 100,
+                        contrast: 90,
+                        sepia: 5
+                    });
+                }
+                if (themeBtn)
+                    themeBtn.innerHTML = 'Theme: 🌗';
+            }
+
+            document.dispatchEvent(new CustomEvent('themechange', { detail: { theme: currentTheme } }));
         }
 
         function toggleTheme() {
-            currentTheme = (currentTheme + 1) % themeStates.length;
-            localStorage.setItem(lsKey, currentTheme);
+            currentTheme = themeStates[(themeStates.indexOf(currentTheme) + 1) % themeStates.length];
+            saveTheme(currentTheme);
             updateTheme();
         }
 
