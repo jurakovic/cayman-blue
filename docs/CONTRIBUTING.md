@@ -77,6 +77,8 @@ At a high level, [the process for proposing changes](https://guides.github.com/i
 
 `script/cibuild`
 
+It also checks the built HTML and CSS with the [Nu Html Checker](https://github.com/validator/validator), which it runs through `npx`, so you need [Node.js](https://nodejs.org) 18 or later. The checker is a Java program and downloads a Java runtime if Java 11 or later isn't installed.
+
 ## Code of conduct
 
 This project is governed by [the Contributor Covenant Code of Conduct](CODE_OF_CONDUCT.md). By participating, you are expected to uphold this code.
