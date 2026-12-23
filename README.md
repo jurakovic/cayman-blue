@@ -12,7 +12,7 @@ Key differences ([compare](https://github.com/jurakovic/cayman-blue/compare/mast
 - changed style (colors, fonts, sizes, paddings etc.)
 - changed `<title>` tag (page and site title, without repository description)
 - added favicon (non-customizable)
-- changed footer content (non-customizable)
+- changed footer content (the links are configurable)
 - added new configuration options (see below)
 
 ### Configuration Options
@@ -22,6 +22,7 @@ Key differences ([compare](https://github.com/jurakovic/cayman-blue/compare/mast
 | `show_header` | Boolean | `true` | Controls visibility of the page header |
 | `show_footer` | Boolean | `true` | Controls visibility of the page footer |
 | `dark_theme` | Boolean | `false` | Enables a dark theme and a button in the footer that switches between light, dark and auto (the system's setting) |
+| `footer_links` | Array | "Projects" and "GitHub" | The links in the footer, each with a `title` and a `url` (see the example below); `[]` shows none |
 | `target_blank` | Array | `[]` | Controls which links open in new tab* (`target="_blank"`). Values: `header`, `main`, `footer` |
 
 > \* Links that point to the same host will always open in the same tab, as do `mailto:`, `tel:` and other non-web links
@@ -56,5 +57,10 @@ remote_theme: jurakovic/cayman-blue
 show_header: true
 show_footer: true
 dark_theme: true
+footer_links:
+  - title: Changelog
+    url: /changelog.html
+  - title: GitHub
+    url: https://github.com/me/my-site
 target_blank: [main, footer]
 ```

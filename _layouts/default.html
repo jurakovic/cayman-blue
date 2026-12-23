@@ -115,9 +115,16 @@
         {% if site.dark_theme %}
         <button type="button" id="toggle-theme-btn" class="toggle-theme" aria-label="Theme: auto">Theme: 🌗</button>
         {% endif %}
+        {% if site.footer_links %}
+        {% for link in site.footer_links %}
+        {% unless forloop.first %}·{% endunless %}
+        <a href="{{ link.url | relative_url }}">{{ link.title | escape }}</a>
+        {% endfor %}
+        {% else %}
         <a href="https://jurakovic.github.io">Projects</a>
         ·
         <a href="{{ site.github.repository_url }}">GitHub</a>
+        {% endif %}
     </footer>
     {% endif %}
     {% if site.dark_theme %}
