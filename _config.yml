@@ -1,0 +1,42 @@
+title: Cayman Blue demo
+description: A live demo of the Cayman Blue theme and its configuration options
+author: jurakovic
+
+# the theme is pinned to one commit, so that the demo changes only when this line does
+remote_theme: jurakovic/cayman-blue@576d801864062160b7435fc9a58678b247bfff99
+
+plugins:
+  - jekyll-remote-theme
+  - jekyll-seo-tag
+  - jekyll-github-metadata
+
+# options for all pages; a page can override some of them in its front matter
+show_top_bar: true
+show_downloads: true
+dark_theme: true
+target_blank: [header, main, footer]
+
+nav:
+  - title: Home
+    url: /
+  - title: Docs
+    url: /docs/
+  - title: Markdown
+    url: /markdown.html
+  - title: Classic
+    url: /classic.html
+  - title: Bare
+    url: /bare.html
+  - title: GitHub
+    url: https://github.com/jurakovic/cayman-blue
+
+footer_links:
+  - title: Demo source
+    url: https://github.com/jurakovic/cayman-blue/tree/demo
+  - title: Projects
+    url: https://jurakovic.github.io
+  - title: GitHub
+    url: https://github.com/jurakovic/cayman-blue
+
+exclude:
+  - README.md
