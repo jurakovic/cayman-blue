@@ -367,11 +367,24 @@ a {
 }
 
 .toggle-theme {
-   position: absolute;
-   left: 5px;
-   padding: 1px 6px;
-   border: none;
-   background-color: white;
-   text-decoration: none !important;
-   cursor: pointer;
+  position: absolute;
+  left: 5px;
+  padding: 1px 6px;
+  font: inherit;
+  color: $body-text-color;
+  background-color: white;
+  border: none;
+  border-radius: 0.3rem;
+  cursor: pointer;
+
+  &:focus-visible {
+    // Inside, in the text's color: Dark Reader would darken a white one around it.
+    outline: 2px solid currentColor;
+    outline-offset: -3px;
+  }
+
+  @include small {
+    position: static;
+    margin-right: 0.5rem;
+  }
 }
