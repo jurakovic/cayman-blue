@@ -13,6 +13,17 @@ The navigation, footer links, link targets and header buttons are those of this 
 
 | Project | Doc | | |
 |:--------|:----|:--|:--|
+| git-arx | README | [as it is](./git-arx/) | [new options](./git-arx/index-new.html) |
+| git-arx | Internals | [as it is](./git-arx/internals.html) | [new options](./git-arx/internals-new.html) |
+| passdroid | README | [as it is](./passdroid/) | [new options](./passdroid/index-new.html) |
+| passdroid | Internals | [as it is](./passdroid/internals.html) | [new options](./passdroid/internals-new.html) |
+| premium-fuel | README | [as it is](./premium-fuel/) | [new options](./premium-fuel/index-new.html) |
+| premium-fuel | Internals | [as it is](./premium-fuel/internals.html) | [new options](./premium-fuel/internals-new.html) |
+| home-gallery | README | [as it is](./home-gallery/) | [new options](./home-gallery/index-new.html) |
+| Celestia | README | [as it is](./Celestia/) | [new options](./Celestia/index-new.html) |
+| Celestia | Install | [as it is](./Celestia/install.html) | [new options](./Celestia/install-new.html) |
+| PowerTimer | README | [as it is](./PowerTimer/) | [new options](./PowerTimer/index-new.html) |
+| PowerTimer | Internals | [as it is](./PowerTimer/internals.html) | [new options](./PowerTimer/internals-new.html) |
 | dev-links | README | [as it is](./dev-links/) | [new options](./dev-links/index-new.html) |
 | dev-links | Blogs | [as it is](./dev-links/blogs.html) | [new options](./dev-links/blogs-new.html) |
 | dev-links | Internals | [as it is](./dev-links/internals.html) | [new options](./dev-links/internals-new.html) |
@@ -27,3 +38,5 @@ The navigation, footer links, link targets and header buttons are those of this 
 | guidreplace | README | [as it is](./guidreplace/) | [new options](./guidreplace/index-new.html) |
 | view-all-branches | README | [as it is](./view-all-branches/) | [new options](./view-all-branches/index-new.html) |
 | OrbitViewer.NET | README | [as it is](./OrbitViewer.NET/) | [new options](./OrbitViewer.NET/index-new.html) |
+
+The site of premium-fuel is its own HTML page and does not use the theme, so here are only its docs.
