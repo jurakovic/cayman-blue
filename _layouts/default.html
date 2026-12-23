@@ -85,7 +85,39 @@
     {% else %}
       {% assign _show_header = true %}
     {% endif %}
-    {% if _show_header %}
+    {% if page.show_top_bar != nil %}
+      {% assign _show_top_bar = page.show_top_bar %}
+    {% else %}
+      {% assign _show_top_bar = site.show_top_bar %}
+    {% endif %}
+    {% if _show_top_bar %}
+    <header role="banner">
+        {% include top-bar.html %}
+        {% if _show_header %}
+        <div class="page-intro">
+            <h1 class="project-name">{{ page.title | default: site.title | default: site.github.repository_name }}</h1>
+            <p class="project-tagline">{{ page.description | default: site.description | default: site.github.project_tagline }}</p>
+            {% if site.github.is_project_page or site.show_downloads %}
+            <div class="page-actions">
+                {% if site.github.is_project_page %}
+                <a href="{{ site.github.repository_url }}" class="btn btn-primary">{% include icon.html name="code" %}View on GitHub</a>
+                {% endif %}
+                {% if site.show_downloads %}
+                <a href="{{ site.github.zip_url }}" class="btn download-btn">Download .zip</a>
+                <a href="{{ site.github.tar_url }}" class="btn download-btn">Download .tar.gz</a>
+                <!-- in place of the two buttons on narrow screens -->
+                <details class="more-downloads">
+                    <summary>{% if site.github.is_project_page %}More downloads{% else %}Downloads{% endif %} {% include icon.html name="chevron" %}</summary>
+                    <a href="{{ site.github.zip_url }}">Download .zip</a>
+                    <a href="{{ site.github.tar_url }}">Download .tar.gz</a>
+                </details>
+                {% endif %}
+            </div>
+            {% endif %}
+        </div>
+        {% endif %}
+    </header>
+    {% elsif _show_header %}
     <header class="page-header" role="banner">
         <h1 class="project-name">{{ page.title | default: site.title | default: site.github.repository_name }}</h1>
         <p class="project-tagline">{{ page.description | default: site.description | default: site.github.project_tagline }}</p>
@@ -111,42 +143,139 @@
       {% assign _show_footer = true %}
     {% endif %}
     {% if _show_footer %}
-    <footer class="site-footer">
-        {% if site.dark_theme %}
+    <footer class="site-footer{% if _show_top_bar %} site-footer-row{% endif %}">
+        {% if _show_top_bar %}
+        {% assign _author = site.author.name %}
+        {% assign _author_start = site.author | jsonify | slice: 0 %}
+        {% if _author_start == '"' %}
+          {% comment %} a plain name, not a map, which may be without a name {% endcomment %}
+          {% assign _author = site.author %}
+        {% endif %}
+        <span>© {{ site.time | date: "%Y" }} {{ _author | default: site.github.owner_name | default: site.title | escape }}</span>
+        <span class="footer-links">
+        {% elsif site.dark_theme %}
         <button type="button" id="toggle-theme-btn" class="toggle-theme" aria-label="Theme: auto">Theme: 🌗</button>
         {% endif %}
+        {% if site.footer_links %}
+        {% for link in site.footer_links %}
+        {% unless forloop.first %}·{% endunless %}
+        <a href="{{ link.url | relative_url }}">{{ link.title | escape }}</a>
+        {% endfor %}
+        {% else %}
         <a href="https://jurakovic.github.io">Projects</a>
         ·
         <a href="{{ site.github.repository_url }}">GitHub</a>
+        {% endif %}
+        {% if _show_top_bar %}
+        </span>
+        {% endif %}
     </footer>
     {% endif %}
     {% if site.dark_theme %}
     <script>
         // the theme itself is loaded and applied in the head
         const themeBtn = document.getElementById("toggle-theme-btn");
+        const themeChoices = document.querySelectorAll('.theme-choices button'); // in the top bar's menu
+        {% unless _show_top_bar %}
         const themeIcons = { light: '☀️', dark: '🌙', auto: '🌗' };
+        {% endunless %}
 
         function updateTheme() {
             if (themeBtn) {
+                {% if _show_top_bar %}
+                // the stylesheet shows the icon of the theme
+                themeBtn.title = 'Theme: ' + currentTheme;
+                {% else %}
                 themeBtn.textContent = 'Theme: ' + themeIcons[currentTheme];
+                {% endif %}
                 themeBtn.setAttribute('aria-label', 'Theme: ' + currentTheme);
             }
+
+            themeChoices.forEach(btn => btn.setAttribute('aria-pressed', btn.value === currentTheme));
 
             document.dispatchEvent(new CustomEvent('themechange', { detail: { theme: currentTheme } }));
         }
 
-        function toggleTheme() {
-            currentTheme = themeStates[(themeStates.indexOf(currentTheme) + 1) % themeStates.length];
+        function setTheme(theme) {
+            currentTheme = theme;
             saveTheme(currentTheme);
             applyTheme(currentTheme);
             updateTheme();
         }
 
-        if (themeBtn) // if footer not hidden
+        function toggleTheme() {
+            setTheme(themeStates[(themeStates.indexOf(currentTheme) + 1) % themeStates.length]);
+        }
+
+        if (themeBtn) // if in the top bar, or in a footer that isn't hidden
             themeBtn.addEventListener('click', toggleTheme);
 
-        // show the saved theme on the button and announce it on page load
+        themeChoices.forEach(btn => btn.addEventListener('click', () => setTheme(btn.value)));
+
+        // show the saved theme on the buttons and announce it on page load
         updateTheme();
+    </script>
+    {% endif %}
+    {% if _show_top_bar and site.nav.size > 0 %}
+    <script>
+        // a block, to keep its names out of the site's own scripts
+        {
+            const menu = document.getElementById('top-bar-menu');
+
+            document.getElementById('open-menu-btn').addEventListener('click', () => menu.showModal());
+
+            menu.addEventListener('click', event => {
+                // the panel fills the menu, so a click on the menu itself is one beside it
+                if (event.target === menu || event.target.closest('a, .close-menu'))
+                    menu.close();
+            });
+        }
+    </script>
+    {% endif %}
+    {% if page.show_copy_button != nil %}
+      {% assign _show_copy_button = page.show_copy_button %}
+    {% elsif site.show_copy_button != nil %}
+      {% assign _show_copy_button = site.show_copy_button %}
+    {% else %}
+      {% assign _show_copy_button = true %}
+    {% endif %}
+    {% if _show_copy_button %}
+    <template id="copy-btn-template">
+        <button type="button" class="copy-btn">{% include icon.html name="copy" %}<span aria-live="polite">Copy</span></button>
+    </template>
+    <script>
+        // the clipboard is there only on https and localhost
+        if (navigator.clipboard) {
+            const copyBtn = document.getElementById('copy-btn-template').content.querySelector('.copy-btn');
+
+            document.querySelectorAll('.main-content pre > code').forEach(code => {
+                const pre = code.parentElement;
+                const btn = copyBtn.cloneNode(true);
+                const label = btn.querySelector('span');
+                let resetTimer;
+
+                btn.addEventListener('click', async () => {
+                    // of a block with line numbers, copy only the code
+                    const source = code.querySelector('.rouge-code, .code') || code;
+
+                    try {
+                        await navigator.clipboard.writeText(source.textContent.replace(/\n$/, ''));
+                        label.textContent = 'Copied';
+                    } catch (e) {
+                        label.textContent = 'Failed';
+                    }
+
+                    clearTimeout(resetTimer);
+                    resetTimer = setTimeout(() => { label.textContent = 'Copy'; }, 2000);
+                });
+
+                // next to the pre, as inside it the button would scroll away with the code
+                const block = document.createElement('div');
+                block.className = 'code-block';
+                pre.replaceWith(block);
+                block.append(pre, btn);
+            });
+        }
     </script>
     {% endif %}
     {% if site.target_blank %}

@@ -1,0 +1,39 @@
+<div class="top-bar">
+    <a href="{{ '/' | relative_url }}" class="site-name">{{ site.title | default: site.github.repository_name | escape }}</a>
+    {% if site.nav.size > 0 %}
+    <nav class="top-bar-nav" aria-label="Site">
+        {% include nav-links.html %}
+    </nav>
+    {% endif %}
+    {% if site.dark_theme %}
+    <button type="button" id="toggle-theme-btn" class="icon-btn theme-btn" title="Theme: auto" aria-label="Theme: auto">
+        {% include icon.html name="light" %}
+        {% include icon.html name="dark" %}
+        {% include icon.html name="auto" %}
+    </button>
+    {% endif %}
+    {% if site.nav.size > 0 %}
+    <button type="button" id="open-menu-btn" class="icon-btn menu-btn" aria-label="Menu" aria-haspopup="dialog">{% include icon.html name="menu" %}</button>
+    <dialog id="top-bar-menu" class="top-bar-menu" aria-label="Menu">
+        <div class="menu-panel">
+            <div class="menu-title">
+                Menu
+                <button type="button" class="close-menu" aria-label="Close the menu">{% include icon.html name="close" %}</button>
+            </div>
+            <nav aria-label="Site">
+                {% include nav-links.html %}
+            </nav>
+            {% if site.dark_theme %}
+            <div class="theme-control">
+                <div id="theme-control-label" class="theme-control-label">Theme</div>
+                <div class="theme-choices" role="group" aria-labelledby="theme-control-label">
+                    <button type="button" value="light" aria-pressed="false">{% include icon.html name="light" %}Light</button>
+                    <button type="button" value="dark" aria-pressed="false">{% include icon.html name="dark" %}Dark</button>
+                    <button type="button" value="auto" aria-pressed="true">{% include icon.html name="auto" %}Auto</button>
+                </div>
+            </div>
+            {% endif %}
+        </div>
+    </dialog>
+    {% endif %}
+</div>
