@@ -64,6 +64,13 @@ a {
   }
 }
 
+a:focus-visible,
+.btn:focus-visible {
+  // The text's color stands out on the page and on the header, and Dark Reader keeps it that way.
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+
 .btn {
   display: inline-block;
   margin-bottom: 1rem;
@@ -163,6 +170,9 @@ a {
 }
 
 .main-content {
+  box-sizing: content-box; // The paddings below add to the text's width.
+  max-width: 48rem;
+  margin: 0 auto;
   font-size: 1rem;
   word-wrap: break-word;
 
@@ -171,9 +181,7 @@ a {
   }
 
   @include large {
-    max-width: 74rem;
     padding: 2rem 6rem;
-    margin: 0 auto;
   }
 
   @include medium {
@@ -212,6 +220,41 @@ a {
     margin-bottom: 1rem;
     font-weight: 600;
     color: $section-headings-color;
+  }
+
+  h1 {
+    font-size: 2rem;
+  }
+
+  h2 {
+    font-size: 1.5rem;
+  }
+
+  h3 {
+    font-size: 1.25rem;
+  }
+
+  h4 {
+    font-size: 1.1rem;
+  }
+
+  h5 {
+    font-size: 1rem;
+  }
+
+  h6 {
+    font-size: 0.95rem;
+    color: $muted-text-color;
+  }
+
+  a[href] {
+    text-decoration: underline;
+    text-decoration-color: rgba($body-link-color, 0.4);
+    text-underline-offset: 0.15em;
+
+    &:hover {
+      text-decoration-color: currentColor;
+    }
   }
 
   p {
