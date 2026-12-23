@@ -2,6 +2,8 @@
 @import "rouge-github";
 @import "variables";
 
+// The upper bounds stop just below the next breakpoint, so that only one of the three matches.
+// They are multiplied, not reduced by a fixed length, so that the breakpoints can be in any unit.
 @mixin large {
   @media screen and (min-width: #{$large-breakpoint}) {
     @content;
@@ -9,13 +11,13 @@
 }
 
 @mixin medium {
-  @media screen and (min-width: #{$medium-breakpoint}) and (max-width: #{$large-breakpoint}) {
+  @media screen and (min-width: #{$medium-breakpoint}) and (max-width: #{$large-breakpoint * 0.9999}) {
     @content;
   }
 }
 
 @mixin small {
-  @media screen and (max-width: #{$medium-breakpoint}) {
+  @media screen and (max-width: #{$medium-breakpoint * 0.9999}) {
     @content;
   }
 }
@@ -47,8 +49,9 @@ body {
     left: 10px;
     height: auto;
     width: auto;
-    background: invert($body-link-color);
-    outline: thick solid invert($body-link-color);
+    color: $body-link-color;
+    background-color: #fff;
+    outline: thick solid $body-link-color;
   }
 }
 
@@ -160,6 +163,7 @@ a {
 }
 
 .main-content {
+  font-size: 1rem;
   word-wrap: break-word;
 
   > :first-child {
@@ -170,17 +174,14 @@ a {
     max-width: 74rem;
     padding: 2rem 6rem;
     margin: 0 auto;
-    font-size: 1rem;
   }
 
   @include medium {
     padding: 2rem 4rem;
-    font-size: 1rem;
   }
 
   @include small {
     padding: 2rem 1rem;
-    font-size: 1rem;
   }
   
   kbd {
@@ -230,12 +231,14 @@ a {
     padding: 0.8rem;
     margin-top: 0;
     margin-bottom: 1rem;
-    font: 1rem Consolas, "Liberation Mono", Menlo, Courier, monospace;
+    overflow: auto;
+    font: 0.9rem/1.45 Consolas, "Liberation Mono", Menlo, Courier, monospace;
     color: $code-text-color;
     word-wrap: normal;
     background-color: $code-bg-color;
     border: solid 1px $border-color;
     border-radius: 0.3rem;
+    -webkit-overflow-scrolling: touch;
 
     > code {
       padding: 0;
@@ -256,16 +259,6 @@ a {
       margin-bottom: 0;
       word-break: normal;
     }
-  }
-
-  .highlight pre,
-  pre {
-    padding: 0.8rem;
-    overflow: auto;
-    font-size: 0.9rem;
-    line-height: 1.45;
-    border-radius: 0.3rem;
-    -webkit-overflow-scrolling: touch;
   }
 
   pre code,
