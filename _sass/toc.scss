@@ -142,3 +142,23 @@
     padding-left: 2rem;
   }
 }
+
+// The script adds one to each heading. It shows on hover, and with the keyboard on focus.
+.main-content a.heading-anchor {
+  margin-left: 0.4em;
+  font-weight: 500;
+  text-decoration: none;
+  opacity: 0;
+
+  &::before {
+    content: "#"; // Here, so that it isn't part of the heading's text.
+  }
+
+  &:focus-visible {
+    opacity: 1;
+  }
+}
+
+.main-content :hover > a.heading-anchor {
+  opacity: 1;
+}

@@ -266,6 +266,14 @@
     {% endif %}
     {% if _toc != "" %}
     <script>
+        document.querySelectorAll('.main-content :is(h1, h2, h3, h4, h5, h6)[id]').forEach(heading => {
+            const anchor = document.createElement('a');
+            anchor.className = 'heading-anchor';
+            anchor.href = '#' + heading.id;
+            anchor.setAttribute('aria-label', 'Link to this section');
+            heading.append(anchor); // without a space, so that it doesn't wrap to a line of its own
+        });
+
         // a block, to keep its names out of the site's own scripts
         {
             const side = document.querySelector('.toc-side');
