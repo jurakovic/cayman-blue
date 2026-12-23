@@ -4,7 +4,7 @@ set -e
 
 cd "$(dirname "$0")/../_site"
 
-set -- index.html another-page.html assets/css/style.css
+set -- index.html another-page.html landing-page.html assets/css/style.css
 
 # Fail if a file is missing: the checker would skip it without an error
 ls "$@"

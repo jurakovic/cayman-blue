@@ -99,7 +99,17 @@
     {% if _show_toc %}
       {% capture _toc %}{% include toc-links.html %}{% endcapture %}
     {% endif %}
-    {% if _show_top_bar %}
+    {% if layout.show_hero %}
+    <header class="hero-header" role="banner">
+        {% if _show_top_bar %}
+        {% include top-bar.html %}
+        {% endif %}
+        {% include hero.html %}
+    </header>
+    {% if page.features.size > 0 %}
+    {% include feature-cards.html %}
+    {% endif %}
+    {% elsif _show_top_bar %}
     <header role="banner">
         {% include top-bar.html %}
     </header>
@@ -120,7 +130,7 @@
     {% if _toc != "" %}
     <div class="page-columns">
     {% endif %}
-    {% if _show_top_bar and _show_header %}
+    {% if _show_top_bar and _show_header and layout.show_hero != true %}
     <div class="page-intro">
         <h1 class="project-name">{{ page.title | default: site.title | default: site.github.repository_name }}</h1>
         <p class="project-tagline">{{ page.description | default: site.description | default: site.github.project_tagline }}</p>
@@ -261,6 +271,26 @@
                 if (event.target === menu || event.target.closest('a, .close-menu'))
                     menu.close();
             });
+        }
+    </script>
+    {% endif %}
+    {% if layout.show_hero %}
+    <script>
+        // a block, to keep its names out of the site's own scripts
+        {
+            // the page has the date of the last update; how long ago that was is known only here
+            const time = document.querySelector('.hero-facts time');
+            const midnight = date => new Date(date).setHours(0, 0, 0, 0);
+            // rounded, as a day on which the clocks change is an hour shorter or longer
+            const days = Math.max(Math.round((midnight(Date.now()) - midnight(time.dateTime)) / 864e5), 0);
+            const [count, unit] = days < 31 ? [days, 'day']
+                : days < 365 ? [Math.floor(days / 30.4), 'month']
+                : [Math.floor(days / 365), 'year'];
+
+            time.title = time.textContent;
+            // "today" and "yesterday", but not "last month", which would be the one before this in the calendar
+            const numeric = unit === 'day' ? 'auto' : 'always';
+            time.textContent = new Intl.RelativeTimeFormat('en', { numeric }).format(-count, unit);
         }
     </script>
     {% endif %}

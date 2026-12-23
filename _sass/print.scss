@@ -5,6 +5,7 @@
   .copy-btn,
   .top-bar,
   .page-actions,
+  .hero-facts,
   .page-links,
   .toc-top,
   .heading-anchor,
@@ -12,7 +13,8 @@
     display: none;
   }
 
-  .page-header {
+  .page-header,
+  .hero-header {
     color: var(--text-color);
     background: none;
   }
@@ -22,12 +24,24 @@
   }
 
   .page-intro,
+  .hero,
+  .feature-cards,
   .main-content {
     max-width: none;
   }
 
-  .page-intro {
+  .page-intro,
+  .hero {
     margin-bottom: 1.25rem;
+  }
+
+  .feature-cards {
+    margin: 0 0 1.25rem;
+
+    li {
+      break-inside: avoid;
+      box-shadow: none;
+    }
   }
 
   .main-content {

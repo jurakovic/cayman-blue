@@ -15,21 +15,22 @@ Key differences ([compare](https://github.com/jurakovic/cayman-blue/compare/mast
 - changed footer content (the links are configurable)
 - added print styles (light colors, no header background, buttons or footer, code that wraps)
 - added new configuration options (see below)
+- added a layout for landing pages (see [below](#landing-page))
 
 ### Configuration Options
 
 | Option | Type | Default | Description |
 |--------|------|---------|-------------|
-| `show_header` | Boolean | `true` | Controls visibility of the page header |
+| `show_header` | Boolean | `true` | Controls visibility of the page header. Has no effect on a [landing page](#landing-page) |
 | `show_footer` | Boolean | `true` | Controls visibility of the page footer |
-| `show_top_bar` | Boolean | `false` | Replaces the page header and footer with a slim bar with the site's title and the `nav` links, a left-aligned page title below it (hidden by `show_header: false`; the bar stays) and a one-row footer |
+| `show_top_bar` | Boolean | `false` | Replaces the page header and footer with a slim bar with the site's title and the `nav` links, a left-aligned page title below it (hidden by `show_header: false`; the bar stays) and a one-row footer. On a [landing page](#landing-page), the bar is at the top of the hero, which has the title |
 | `nav` | Array | `[]` | The links in the top bar, on narrow screens in a menu, each with a `title` and a `url` (see the example below). The link to the current page is highlighted, and so is that to a section, such as `/docs/`, on the pages below it |
 | `toc` | Boolean | `false` | Shows "On this page", a list of links to the page's `h2` and `h3` headings, and a "Back to top" link. On wide screens they are in a column next to the text, which stays in view and highlights the current section; on others the list is in a box above the text, closed at first, and the link is below the text. Also adds a link to each heading, shown on hover. A page without `h2` and `h3` headings has none of these |
 | `show_edit_link` | Boolean | `false` | Shows an "Edit this page" link, to the page's source file on GitHub (see below), below the text or, if there is a column with the table of contents, in that column |
 | `show_copy_button` | Boolean | `true` | Controls visibility of the copy button on code blocks. Browsers allow copying only on `https` sites and `localhost`, so elsewhere there is none |
 | `dark_theme` | Boolean | `false` | Enables a dark theme and a button in the footer, or in the top bar if there is one, that switches between light, dark and auto (the system's setting); the top bar's menu on narrow screens has a button for each of them too |
 | `footer_links` | Array | "Projects" and "GitHub" | The links in the footer, each with a `title` and a `url` (see the example below); `[]` shows none |
-| `target_blank` | Array | `[]` | Controls which links open in new tab* (`target="_blank"`). Values: `header` (with the top bar), `main` (with the "Edit this page" link), `footer` |
+| `target_blank` | Array | `[]` | Controls which links open in new tab* (`target="_blank"`). Values: `header` (with the top bar and a landing page's hero), `main` (with the "Edit this page" link), `footer` |
 
 > \* Links that point to the same host will always open in the same tab, as do `mailto:`, `tel:` and other non-web links
 
@@ -92,4 +93,60 @@ footer_links:
   - title: GitHub
     url: https://github.com/me/my-site
 target_blank: [main, footer]
+```
+
+### Landing Page
+
+A project's start page can have a hero in place of the page header: a left-aligned title and tagline, the `title` and `description` of the page or the site, with buttons and a row with the version, the license and the last update below them. A page gets it with `layout: landing` in its front matter:
+
+```
+---
+layout: landing
+title: My Project
+description: What it does, in a sentence
+---
+```
+
+The hero is there also with `show_header: false`. The rest of the page is the same as in the `default` layout, with the same options.
+
+The buttons are "View on GitHub", if the site is that of a project, and "Download .zip", if `show_downloads` is `true` in `_config.yml`.
+
+The version is the tag of the repository's latest release, and the license is the one GitHub recognizes in the repository; one that isn't there is left out. The last update is the time of the site's last build, which on GitHub Pages is that of the last push to its branch. It's shown as "2 days ago", or without JavaScript as a date.
+
+The links of the buttons, the version and the license come from `site.github`, which GitHub Pages sets. A site built without the `jekyll-github-metadata` plugin has only the last update, unless it sets the values itself:
+
+```
+github:
+  is_project_page: true
+  repository_url: https://github.com/me/my-project
+  zip_url: https://github.com/me/my-project/zipball/main
+  latest_release:
+    tag_name: v1.4.0
+  license:
+    spdx_id: MIT
+```
+
+The page can also have cards with the project's features, at the lower edge of the hero. They are listed under `features`, each with a `title` and a `text`, both plain text, and an optional `icon`, one of the names in [`_includes/icon.html`](_includes/icon.html):
+
+```
+---
+layout: landing
+features:
+  - title: Fast
+    text: Starts before you notice
+    icon: bolt
+  - title: Configurable
+    text: Every option in one file
+    icon: sliders
+---
+```
+
+For an index page that GitHub Pages makes from a `README.md` without front matter, set the layout, and any `features`, in `_config.yml`:
+
+```
+defaults:
+  - scope:
+      path: README.md
+    values:
+      layout: landing
 ```

@@ -8,5 +8,7 @@ nav:
     url: /
   - title: Another page
     url: /another-page.html
+  - title: Landing page
+    url: /landing-page.html
   - title: GitHub
     url: https://github.com/jurakovic/cayman-blue

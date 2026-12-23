@@ -1,0 +1,11 @@
+<ul class="feature-cards{% if _toc != "" %} hero-wide{% endif %}">
+    {% for feature in page.features %}
+    <li>
+        {% if feature.icon %}
+        <span class="feature-icon">{% include icon.html name=feature.icon %}</span>
+        {% endif %}
+        <h2>{{ feature.title | escape }}</h2>
+        <p>{{ feature.text | escape }}</p>
+    </li>
+    {% endfor %}
+</ul>
