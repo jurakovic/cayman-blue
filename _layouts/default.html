@@ -156,6 +156,52 @@
         updateTheme();
     </script>
     {% endif %}
+    {% if page.show_copy_button != nil %}
+      {% assign _show_copy_button = page.show_copy_button %}
+    {% elsif site.show_copy_button != nil %}
+      {% assign _show_copy_button = site.show_copy_button %}
+    {% else %}
+      {% assign _show_copy_button = true %}
+    {% endif %}
+    {% if _show_copy_button %}
+    <template id="copy-btn-template">
+        <button type="button" class="copy-btn">{% include icon.html name="copy" %}<span aria-live="polite">Copy</span></button>
+    </template>
+    <script>
+        // the clipboard is there only on https and localhost
+        if (navigator.clipboard) {
+            const copyBtn = document.getElementById('copy-btn-template').content.querySelector('.copy-btn');
+
+            document.querySelectorAll('.main-content pre > code').forEach(code => {
+                const pre = code.parentElement;
+                const btn = copyBtn.cloneNode(true);
+                const label = btn.querySelector('span');
+                let resetTimer;
+
+                btn.addEventListener('click', async () => {
+                    // of a block with line numbers, copy only the code
+                    const source = code.querySelector('.rouge-code, .code') || code;
+
+                    try {
+                        await navigator.clipboard.writeText(source.textContent.replace(/\n$/, ''));
+                        label.textContent = 'Copied';
+                    } catch (e) {
+                        label.textContent = 'Failed';
+                    }
+
+                    clearTimeout(resetTimer);
+                    resetTimer = setTimeout(() => { label.textContent = 'Copy'; }, 2000);
+                });
+
+                // next to the pre, as inside it the button would scroll away with the code
+                const block = document.createElement('div');
+                block.className = 'code-block';
+                pre.replaceWith(block);
+                block.append(pre, btn);
+            });
+        }
+    </script>
+    {% endif %}
     {% if site.target_blank %}
     <script>
         function setTarget(element) {

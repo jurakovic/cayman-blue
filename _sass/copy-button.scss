@@ -1,0 +1,27 @@
+// The layout's script puts each code block in a .code-block, with the button on top of it.
+.code-block {
+  position: relative;
+
+  > pre {
+    padding-right: 5.5rem; // Room for the button, so that the end of a long line can scroll clear of it.
+  }
+}
+
+.copy-btn {
+  position: absolute;
+  top: 0.45rem;
+  right: 0.45rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35em;
+  padding: 0.15rem 0.5rem;
+  font-size: 0.8rem;
+  color: var(--muted-text-color);
+  background-color: var(--background-color);
+  border: 1px solid var(--border-color);
+  border-radius: 0.3rem;
+
+  &:hover {
+    color: var(--text-color);
+  }
+}

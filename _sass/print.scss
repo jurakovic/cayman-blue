@@ -2,6 +2,7 @@
 @media print {
   #skip-to-content,
   .btn,
+  .copy-btn,
   .site-footer {
     display: none;
   }
@@ -43,6 +44,11 @@
     pre > code {
       white-space: pre-wrap;
       overflow-wrap: anywhere;
+    }
+
+    // No room for the copy button.
+    .code-block > pre {
+      padding-right: 0.8rem;
     }
 
     // Line numbers don't wrap, and start next to the first line also when a line of the code wraps.
