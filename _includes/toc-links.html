@@ -1,10 +1,30 @@
-{%- comment -%} A link to each h2 and h3 of the content that has an id and a text. {%- endcomment -%}
+{%- comment -%}
+  A link to each h2 and h3 of the content that has an id and a text. The text is without the heading's links to places on
+  the same page, such as "back to top", unless there is nothing else.
+{%- endcomment -%}
+{%- assign _nbsp = "%C2%A0" | url_decode -%}
 {%- assign _parts = content | split: "<h" -%}
 {%- for part in _parts offset: 1 -%}
   {%- assign _level = part | slice: 0 -%}
   {%- if _level == "2" or _level == "3" -%}
   {%- assign _tag = part | split: ">" | first -%}
-  {%- assign _text = part | split: "</h" | first | prepend: "<h" | strip_html | strip -%}
+  {%- assign _heading = part | split: "</h" | first | prepend: "<h" -%}
+  {%- assign _links = _heading | split: "<a " -%}
+  {%- assign _own = _links | first -%}
+  {%- for link in _links offset: 1 -%}
+    {%- assign _attributes = link | split: ">" | first -%}
+    {%- if _attributes contains 'href="#' -%}
+      {%- comment -%} The space keeps the second part also when nothing follows the link. {%- endcomment -%}
+      {%- assign _after = link | append: " " | split: "</a>" -%}
+      {%- assign _own = _own | append: _after[1] -%}
+    {%- else -%}
+      {%- assign _own = _own | append: "<a " | append: link -%}
+    {%- endif -%}
+  {%- endfor -%}
+  {%- assign _text = _own | strip_html | replace: "&nbsp;", " " | replace: _nbsp, " " | strip -%}
+  {%- if _text == "" -%}
+    {%- assign _text = _heading | strip_html | strip -%}
+  {%- endif -%}
   {%- if _tag contains ' id="' and _text != "" -%}
   {%- assign _id = _tag | split: ' id="' | last | split: '"' | first -%}
   <li class="toc-h{{ _level }}"><a href="#{{ _id }}">{{ _text }}</a></li>
