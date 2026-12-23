@@ -91,7 +91,8 @@ a:focus-visible,
 .copy-btn:focus-visible,
 .close-menu:focus-visible,
 .theme-choices button:focus-visible,
-.more-downloads summary:focus-visible {
+.more-downloads summary:focus-visible,
+.toc-top summary:focus-visible {
   // The text's color stands out on the page and on the header.
   outline: 2px solid currentColor;
   outline-offset: 2px;
@@ -457,4 +458,6 @@ a:focus-visible,
 // Down here to override the rules above; the print styles last, to override all of them.
 @import "copy-button";
 @import "top-bar";
+@import "page-links";
+@import "toc";
 @import "print";

@@ -1,0 +1,24 @@
+// The row of links below the page's text, on wide screens below the table of contents, if there is one.
+.page-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.5rem;
+  padding-top: 1rem;
+  margin-top: 2rem;
+  font-size: 0.85rem;
+  border-top: 1px solid var(--border-color);
+
+  a,
+  .main-content & a { // .main-content, to override its underlined links.
+    display: inline-flex;
+    gap: 0.4em;
+    align-items: center;
+    color: var(--muted-text-color);
+    text-decoration: none;
+
+    &:hover {
+      color: var(--text-color);
+      text-decoration: underline;
+    }
+  }
+}

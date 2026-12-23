@@ -1,0 +1,20 @@
+{% if page.show_edit_link != nil %}
+  {% assign _show_edit_link = page.show_edit_link %}
+{% else %}
+  {% assign _show_edit_link = site.show_edit_link %}
+{% endif %}
+{% assign _edit_url = nil %}
+{% if _show_edit_link and site.github.repository_url and site.github.source.branch %}
+  {% assign _source_path = site.github.source.path | append: "/" | replace: "//", "/" %}
+  {% capture _edit_url %}{{ site.github.repository_url }}/edit/{{ site.github.source.branch }}{{ _source_path }}{{ page.path }}{% endcapture %}
+{% endif %}
+{% if _toc != "" or _edit_url %}
+<div class="page-links">
+    {% if _toc != "" %}
+    <a href="#top">{% include icon.html name="up" %}Back to top</a>
+    {% endif %}
+    {% if _edit_url %}
+    <a href="{{ _edit_url | uri_escape }}">{% include icon.html name="edit" %}Edit this page</a>
+    {% endif %}
+</div>
+{% endif %}

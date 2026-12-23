@@ -90,32 +90,18 @@
     {% else %}
       {% assign _show_top_bar = site.show_top_bar %}
     {% endif %}
+    {% if page.toc != nil %}
+      {% assign _show_toc = page.toc %}
+    {% else %}
+      {% assign _show_toc = site.toc %}
+    {% endif %}
+    {% assign _toc = "" %}
+    {% if _show_toc %}
+      {% capture _toc %}{% include toc-links.html %}{% endcapture %}
+    {% endif %}
     {% if _show_top_bar %}
     <header role="banner">
         {% include top-bar.html %}
-        {% if _show_header %}
-        <div class="page-intro">
-            <h1 class="project-name">{{ page.title | default: site.title | default: site.github.repository_name }}</h1>
-            <p class="project-tagline">{{ page.description | default: site.description | default: site.github.project_tagline }}</p>
-            {% if site.github.is_project_page or site.show_downloads %}
-            <div class="page-actions">
-                {% if site.github.is_project_page %}
-                <a href="{{ site.github.repository_url }}" class="btn btn-primary">{% include icon.html name="code" %}View on GitHub</a>
-                {% endif %}
-                {% if site.show_downloads %}
-                <a href="{{ site.github.zip_url }}" class="btn download-btn">Download .zip</a>
-                <a href="{{ site.github.tar_url }}" class="btn download-btn">Download .tar.gz</a>
-                <!-- in place of the two buttons on narrow screens -->
-                <details class="more-downloads">
-                    <summary>{% if site.github.is_project_page %}More downloads{% else %}Downloads{% endif %} {% include icon.html name="chevron" %}</summary>
-                    <a href="{{ site.github.zip_url }}">Download .zip</a>
-                    <a href="{{ site.github.tar_url }}">Download .tar.gz</a>
-                </details>
-                {% endif %}
-            </div>
-            {% endif %}
-        </div>
-        {% endif %}
     </header>
     {% elsif _show_header %}
     <header class="page-header" role="banner">
@@ -131,9 +117,55 @@
     </header>
     {% endif %}
 
+    {% if _toc != "" %}
+    <div class="page-columns">
+    {% endif %}
+    {% if _show_top_bar and _show_header %}
+    <div class="page-intro">
+        <h1 class="project-name">{{ page.title | default: site.title | default: site.github.repository_name }}</h1>
+        <p class="project-tagline">{{ page.description | default: site.description | default: site.github.project_tagline }}</p>
+        {% if site.github.is_project_page or site.show_downloads %}
+        <div class="page-actions">
+            {% if site.github.is_project_page %}
+            <a href="{{ site.github.repository_url }}" class="btn btn-primary">{% include icon.html name="code" %}View on GitHub</a>
+            {% endif %}
+            {% if site.show_downloads %}
+            <a href="{{ site.github.zip_url }}" class="btn download-btn">Download .zip</a>
+            <a href="{{ site.github.tar_url }}" class="btn download-btn">Download .tar.gz</a>
+            <!-- in place of the two buttons on narrow screens -->
+            <details class="more-downloads">
+                <summary>{% if site.github.is_project_page %}More downloads{% else %}Downloads{% endif %} {% include icon.html name="chevron" %}</summary>
+                <a href="{{ site.github.zip_url }}">Download .zip</a>
+                <a href="{{ site.github.tar_url }}">Download .tar.gz</a>
+            </details>
+            {% endif %}
+        </div>
+        {% endif %}
+    </div>
+    {% endif %}
+    {% if _toc != "" %}
+    <!-- the list is here twice, and the stylesheet shows one of them, depending on the screen's width -->
+    <nav class="toc-top" aria-label="On this page">
+        <details>
+            <summary>On this page {% include icon.html name="chevron" %}</summary>
+            <ul>{{ _toc }}</ul>
+        </details>
+    </nav>
+    <div class="toc-side">
+        <nav aria-label="On this page">
+            <div class="toc-title">On this page</div>
+            <ul>{{ _toc }}</ul>
+        </nav>
+        {% include page-links.html %}
+    </div>
+    {% endif %}
     <main id="content" class="main-content" role="main">
         {{ content | replace: '<table', '<div class="table-wrapper"><table' | replace: '</table>', '</table></div>' }}
+        {% include page-links.html %}
     </main>
+    {% if _toc != "" %}
+    </div>
+    {% endif %}
 
     {% if page.show_footer != nil %}
       {% assign _show_footer = page.show_footer %}
@@ -232,6 +264,59 @@
         }
     </script>
     {% endif %}
+    {% if _toc != "" %}
+    <script>
+        document.querySelectorAll('.main-content :is(h1, h2, h3, h4, h5, h6)[id]').forEach(heading => {
+            const anchor = document.createElement('a');
+            anchor.className = 'heading-anchor';
+            anchor.href = '#' + heading.id;
+            anchor.setAttribute('aria-label', 'Link to this section');
+            heading.append(anchor); // without a space, so that it doesn't wrap to a line of its own
+        });
+
+        // a block, to keep its names out of the site's own scripts
+        {
+            const side = document.querySelector('.toc-side');
+            const links = [...side.querySelectorAll('nav a')];
+            const headings = links.map(link => document.getElementById(link.getAttribute('href').slice(1)));
+            let current;
+
+            const updateCurrent = event => {
+                // the distances from the top of the window; a heading that isn't shown has none
+                const tops = headings.map(heading => heading?.getClientRects()[0]?.top ?? Infinity);
+                // the section at the top of the window is that of the last heading there or above it
+                let index = Math.max(tops.findLastIndex(top => top < 32), 0);
+
+                // at the end of the page, the last sections can't get to the top: take the one a link led to, or the last one
+                if (window.scrollY + window.innerHeight > document.documentElement.scrollHeight - 2) {
+                    const target = headings.indexOf(document.querySelector(':target'));
+
+                    if (tops[target] >= 0 && tops[target] < window.innerHeight)
+                        index = target;
+                    else if (window.scrollY > 0)
+                        index = links.length - 1;
+                }
+
+                // a resize can move the link of the same section out of view; a scroll leaves the list where the user put it
+                if (links[index] === current && event?.type !== 'resize')
+                    return;
+
+                current?.removeAttribute('aria-current');
+                current = links[index];
+                current.setAttribute('aria-current', 'location');
+
+                // a long list scrolls by itself; not with scrollIntoView(), which can scroll the page too
+                const box = side.getBoundingClientRect();
+                const link = current.getBoundingClientRect();
+                if (link.top < box.top || link.bottom > box.bottom)
+                    side.scrollTop += link.top - box.top - box.height / 2;
+            };
+
+            ['scroll', 'resize', 'hashchange', 'load'].forEach(type => window.addEventListener(type, updateCurrent));
+            updateCurrent();
+        }
+    </script>
+    {% endif %}
     {% if page.show_copy_button != nil %}
       {% assign _show_copy_button = page.show_copy_button %}
     {% elsif site.show_copy_button != nil %}
@@ -313,8 +398,8 @@
                 }
             });
         }
-        {% if site.target_blank contains "header" %}setTarget('header');{% endif %}
-        {% if site.target_blank contains "main"   %}setTarget('main');{% endif %}
+        {% if site.target_blank contains "header" %}setTarget('header'); setTarget('.page-intro');{% endif %}
+        {% if site.target_blank contains "main"   %}setTarget('main'); setTarget('.toc-side');{% endif %}
         {% if site.target_blank contains "footer" %}setTarget('footer');{% endif %}
     </script>
     {% endif %}
