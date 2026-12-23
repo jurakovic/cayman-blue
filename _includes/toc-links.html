@@ -1,0 +1,13 @@
+{%- comment -%} A link to each h2 and h3 of the content that has an id and a text. {%- endcomment -%}
+{%- assign _parts = content | split: "<h" -%}
+{%- for part in _parts offset: 1 -%}
+  {%- assign _level = part | slice: 0 -%}
+  {%- if _level == "2" or _level == "3" -%}
+  {%- assign _tag = part | split: ">" | first -%}
+  {%- assign _text = part | split: "</h" | first | prepend: "<h" | strip_html | strip -%}
+  {%- if _tag contains ' id="' and _text != "" -%}
+  {%- assign _id = _tag | split: ' id="' | last | split: '"' | first -%}
+  <li class="toc-h{{ _level }}"><a href="#{{ _id }}">{{ _text }}</a></li>
+  {%- endif -%}
+  {%- endif -%}
+{%- endfor -%}
