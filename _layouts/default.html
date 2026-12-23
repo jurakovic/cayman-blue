@@ -271,6 +271,24 @@
         }
     </script>
     {% endif %}
+    {% if layout.show_hero %}
+    <script>
+        // a block, to keep its names out of the site's own scripts
+        {
+            // the page has the date of the last update; how long ago that was is known only here
+            const time = document.querySelector('.hero-facts time');
+            const midnight = date => new Date(date).setHours(0, 0, 0, 0);
+            // rounded, as a day on which the clocks change is an hour shorter or longer
+            const days = Math.max(Math.round((midnight(Date.now()) - midnight(time.dateTime)) / 864e5), 0);
+            const [count, unit] = days < 31 ? [days, 'day']
+                : days < 365 ? [Math.floor(days / 30.4), 'month']
+                : [Math.floor(days / 365), 'year'];
+
+            time.title = time.textContent;
+            time.textContent = new Intl.RelativeTimeFormat('en', { numeric: 'auto' }).format(-count, unit);
+        }
+    </script>
+    {% endif %}
     {% if _toc != "" %}
     <script>
         document.querySelectorAll('.main-content :is(h1, h2, h3, h4, h5, h6)[id]').forEach(heading => {

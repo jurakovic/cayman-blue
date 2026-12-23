@@ -15,4 +15,16 @@
         {% endif %}
     </div>
     {% endif %}
+    {% assign _version = site.github.latest_release.tag_name %}
+    {% assign _license = site.github.license.spdx_id %}
+    <ul class="hero-facts">
+        {% if _version %}
+        <li>{% include icon.html name="tag" %}{{ _version | escape }}</li>
+        {% endif %}
+        {% comment %} NOASSERTION is GitHub's value for a license it doesn't recognize {% endcomment %}
+        {% if _license and _license != "NOASSERTION" %}
+        <li>{% include icon.html name="file" %}{{ _license | escape }}</li>
+        {% endif %}
+        <li>{% include icon.html name="clock" %}<span>Updated <time datetime="{{ site.time | date_to_xmlschema }}">{{ site.time | date: "%b %-d, %Y" }}</time></span></li>
+    </ul>
 </div>

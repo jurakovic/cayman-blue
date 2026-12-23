@@ -97,7 +97,7 @@ target_blank: [main, footer]
 
 ### Landing Page
 
-A project's start page can have a hero in place of the page header: a left-aligned title and tagline, the `title` and `description` of the page or the site, with buttons below them. A page gets it with `layout: landing` in its front matter:
+A project's start page can have a hero in place of the page header: a left-aligned title and tagline, the `title` and `description` of the page or the site, with buttons and a row with the version, the license and the last update below them. A page gets it with `layout: landing` in its front matter:
 
 ```
 ---
@@ -109,13 +109,21 @@ description: What it does, in a sentence
 
 The hero is there also with `show_header: false`. The rest of the page is the same as in the `default` layout, with the same options.
 
-The buttons are "View on GitHub", if the site is that of a project, and "Download .zip", if `show_downloads` is `true` in `_config.yml`. Their links come from `site.github`, which GitHub Pages sets. A site built without the `jekyll-github-metadata` plugin has no buttons, unless it sets the values itself:
+The buttons are "View on GitHub", if the site is that of a project, and "Download .zip", if `show_downloads` is `true` in `_config.yml`.
+
+The version is the tag of the repository's latest release, and the license is the one GitHub recognizes in the repository; one that isn't there is left out. The last update is the time of the site's last build, which on GitHub Pages is that of the last push to its branch. It's shown as "2 days ago", or without JavaScript as a date.
+
+The links of the buttons, the version and the license come from `site.github`, which GitHub Pages sets. A site built without the `jekyll-github-metadata` plugin has only the last update, unless it sets the values itself:
 
 ```
 github:
   is_project_page: true
   repository_url: https://github.com/me/my-project
   zip_url: https://github.com/me/my-project/zipball/main
+  latest_release:
+    tag_name: v1.4.0
+  license:
+    spdx_id: MIT
 ```
 
 For an index page that GitHub Pages makes from a `README.md` without front matter, set the layout in `_config.yml`:
