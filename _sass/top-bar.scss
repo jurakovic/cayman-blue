@@ -160,6 +160,11 @@
   }
 }
 
+// The page stays where it is while the menu is open.
+:root:has(.top-bar-menu[open]) {
+  overflow: hidden;
+}
+
 // A dialog at the right edge. It has no display here, as that would show it also while it's closed.
 .top-bar-menu {
   width: 78%;
@@ -168,6 +173,7 @@
   max-height: none;
   padding: 0;
   margin: 0 0 0 auto;
+  overscroll-behavior: contain; // Scrolling past its end doesn't move the page.
   color: var(--text-color);
   background-color: var(--background-color);
   border: 0;
