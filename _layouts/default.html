@@ -281,7 +281,7 @@
             const headings = links.map(link => document.getElementById(link.getAttribute('href').slice(1)));
             let current;
 
-            const updateCurrent = () => {
+            const updateCurrent = event => {
                 // the distances from the top of the window; a heading that isn't shown has none
                 const tops = headings.map(heading => heading?.getClientRects()[0]?.top ?? Infinity);
                 // the section at the top of the window is that of the last heading there or above it
@@ -297,7 +297,8 @@
                         index = links.length - 1;
                 }
 
-                if (links[index] === current)
+                // a resize can move the link of the same section out of view; a scroll leaves the list where the user put it
+                if (links[index] === current && event?.type !== 'resize')
                     return;
 
                 current?.removeAttribute('aria-current');
