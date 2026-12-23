@@ -21,6 +21,8 @@ nav:
     url: /
   - title: Docs
     url: /docs/
+  - title: Examples
+    url: /examples/
   - title: Markdown
     url: /markdown.html
   - title: Classic

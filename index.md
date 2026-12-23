@@ -14,6 +14,10 @@ features:
     icon: code
 ---
 
+## Real docs
+
+[Examples](./examples/) has the READMEs and other docs of projects that use the theme.
+
 ## Demo pages
 
 Each page shows a different configuration. The options it sets are at the top of the page.

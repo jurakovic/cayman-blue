@@ -1,0 +1,104 @@
+<!-- the dev-links site adds its own styles and a script, here only on its example pages -->
+{% if page.path contains "examples/dev-links/" %}
+<style>
+	.pages-hidden {
+		display: none;
+	}
+
+	.blog-posts {
+		font-size: 0.8rem;
+	}
+
+	summary {
+		cursor: pointer;
+	}
+
+	/* latest posts lists (src/render_posts.js) */
+	.blog-posts ul {
+		list-style-type: none;
+		padding: 0;
+		margin: 0;
+	}
+
+	.blog-posts li {
+		padding: 2px 0;
+		white-space: nowrap;
+	}
+
+	.blog-posts li > span {
+		margin-right: 6px;
+	}
+
+	.blog-posts li > a {
+		white-space: nowrap;
+		display: inline-block;
+	}
+
+	/* dev-news category tags (src/gen_news.js) */
+	.main-content kbd.tag {
+		padding: 1px 7px;
+		border: 1px solid;
+		border-radius: 999px;
+		box-shadow: none;
+		font-family: inherit;
+		font-size: 0.7rem;
+		font-weight: 500;
+		line-height: 1.4;
+		vertical-align: baseline;
+	}
+
+	.main-content a:hover > kbd.tag {
+		text-decoration: underline;
+	}
+
+	.main-content kbd.tag-ai             { color: #8b5cf6; background-color: #f5f3ff; border-color: #e4dcfd; }
+	.main-content kbd.tag-net            { color: #3375e4; background-color: #eff6ff; border-color: #cfe1fd; }
+	.main-content kbd.tag-sql            { color: #c63939; background-color: #faf5f5; border-color: #eed8d8; }
+	.main-content kbd.tag-architecture   { color: #059669; background-color: #ecfdf5; border-color: #bff3dc; }
+	.main-content kbd.tag-general        { color: #64748b; background-color: #f8fafc; border-color: #e2e8f0; }
+	.main-content kbd.tag-systems        { color: #208497; background-color: #f1f7f8; border-color: #cfe4e8; }
+	.main-content kbd.tag-management     { color: #b86e10; background-color: #fffbeb; border-color: #fbe6ad; }
+	.main-content kbd.tag-tech-companies { color: #b83d74; background-color: #faf5f7; border-color: #eed8e3; }
+</style>
+{% if page.path contains "/index" or page.path contains "/blogs" %}
+<script>
+    function addExpandCollapseAllButton(targetSelector = "body", buttonContainerId = "posts-button") {
+        // Find the container for the button
+        const buttonContainer = document.getElementById(buttonContainerId);
+        if (!buttonContainer) return;
+
+        // Create the button
+        const button = document.createElement('button');
+        button.textContent = 'Expand all blog posts';
+        button.style.margin = '8px 0';
+        button.style.cursor = 'pointer';
+
+        // Track the state: expanded or collapsed
+        let expanded = false;
+
+        button.addEventListener('click', () => {
+            // Find all divs with class 'blog-posts' inside the target container
+            const container = document.querySelector(targetSelector);
+            if (!container) return;
+
+            const blogPostsDivs = container.querySelectorAll('div.blog-posts');
+            blogPostsDivs.forEach(div => {
+                const detailsList = div.querySelectorAll('details');
+                detailsList.forEach(details => {
+                    details.open = !expanded;
+                });
+            });
+            expanded = !expanded;
+            button.textContent = expanded ? 'Collapse all blog posts' : 'Expand all blog posts';
+        });
+
+        // Insert the button into the specified container
+        buttonContainer.appendChild(button);
+    }
+    // Latest posts lists are pre-rendered at build time (src/render_posts.js)
+    document.addEventListener('DOMContentLoaded', () => {
+        addExpandCollapseAllButton();
+    });
+</script>
+{% endif %}
+{% endif %}
