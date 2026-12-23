@@ -88,7 +88,10 @@ a {
 a:focus-visible,
 .btn:focus-visible,
 .icon-btn:focus-visible,
-.copy-btn:focus-visible {
+.copy-btn:focus-visible,
+.close-menu:focus-visible,
+.theme-choices button:focus-visible,
+.more-downloads summary:focus-visible {
   // The text's color stands out on the page and on the header.
   outline: 2px solid currentColor;
   outline-offset: 2px;

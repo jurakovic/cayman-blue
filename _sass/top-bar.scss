@@ -142,6 +142,163 @@
   }
 }
 
+.menu-btn {
+  display: none;
+}
+
+// The menu needs a script to open. Without one, or in a browser that doesn't know this media feature, the bar keeps the
+// links.
+@include small {
+  @media (scripting: enabled) {
+    .menu-btn {
+      display: inline-flex;
+    }
+
+    .top-bar-nav {
+      display: none;
+    }
+  }
+}
+
+// A dialog at the right edge. It has no display here, as that would show it also while it's closed.
+.top-bar-menu {
+  width: 78%;
+  max-width: 20rem;
+  height: 100%;
+  max-height: none;
+  padding: 0;
+  margin: 0 0 0 auto;
+  color: var(--text-color);
+  background-color: var(--background-color);
+  border: 0;
+
+  &::backdrop {
+    background-color: rgba(8, 14, 28, 0.55);
+  }
+
+  ul {
+    padding: 0;
+    margin: 0;
+    list-style: none;
+    border-top: 1px solid var(--border-color);
+  }
+
+  a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.875rem 1.25rem;
+    font-weight: 500;
+    color: inherit;
+    border-bottom: 1px solid var(--border-color);
+
+    &:hover {
+      text-decoration: none;
+      background-color: var(--code-bg-color);
+    }
+
+    &:focus-visible {
+      outline-offset: -3px; // Inside, as the menu clips what is outside.
+    }
+
+    &[aria-current] {
+      font-weight: bold;
+      color: var(--link-color);
+      background-color: var(--code-bg-color);
+      box-shadow: inset 3px 0 var(--link-color);
+    }
+
+    .inline-icon {
+      color: var(--muted-text-color);
+    }
+  }
+}
+
+.menu-panel {
+  min-height: 100%; // The script closes the menu on a click outside this.
+}
+
+.menu-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 3.5rem;
+  padding: 0 1rem 0 1.25rem;
+  font-weight: bold;
+}
+
+.close-menu {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  padding: 0;
+  font-size: 1.25rem; // For the icon, which is 1.1 times this.
+  background-color: transparent;
+  border: 1px solid var(--border-color);
+  border-radius: 0.4rem;
+
+  &:hover {
+    background-color: var(--code-bg-color);
+  }
+}
+
+.theme-control {
+  padding: 1.25rem;
+}
+
+.theme-control-label {
+  margin-bottom: 0.5rem;
+  font-size: 0.8rem;
+  font-weight: bold;
+  color: var(--muted-text-color);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.theme-choices {
+  display: flex;
+  padding: 2px;
+  background-color: var(--code-bg-color);
+  border: 1px solid var(--border-color);
+  border-radius: 0.4rem;
+
+  button {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 0.2rem;
+    align-items: center;
+    padding: 0.4rem 0;
+    font-size: 0.85rem;
+    color: var(--muted-text-color);
+    background-color: transparent;
+    border: 1px solid transparent;
+    border-radius: 0.3rem;
+
+    &:hover {
+      color: var(--text-color);
+    }
+
+    &:focus-visible {
+      outline-offset: -2px; // Inside, as the next button would cover it.
+    }
+
+    &[aria-pressed="true"] {
+      font-weight: bold;
+      color: var(--text-color);
+      background-color: var(--background-color);
+      border-color: var(--border-color);
+    }
+  }
+
+  .inline-icon {
+    width: 1.5em;
+    height: 1.5em;
+  }
+}
+
 .page-intro {
   @include column($padding-bottom: 0);
 
@@ -199,6 +356,13 @@
       outline-color: var(--link-color); // The text's color is the page's own.
     }
   }
+
+  // On narrow screens, the downloads are under .more-downloads instead.
+  .download-btn {
+    @include small {
+      display: none;
+    }
+  }
 }
 
 .page-actions {
@@ -206,6 +370,37 @@
   flex-wrap: wrap;
   gap: 0.75rem;
   margin-top: 1.25rem;
+}
+
+.more-downloads {
+  display: none;
+  width: 100%;
+  font-size: 0.9rem;
+  text-align: center;
+
+  @include small {
+    display: block;
+  }
+
+  summary {
+    font-weight: 500;
+    color: var(--link-color);
+    list-style: none;
+    cursor: pointer;
+
+    &::-webkit-details-marker {
+      display: none;
+    }
+  }
+
+  &[open] .inline-icon {
+    transform: rotate(180deg);
+  }
+
+  a {
+    display: block;
+    padding-top: 0.75rem;
+  }
 }
 
 .site-footer-row {

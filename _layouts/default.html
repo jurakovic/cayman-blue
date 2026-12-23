@@ -105,6 +105,12 @@
                 {% if site.show_downloads %}
                 <a href="{{ site.github.zip_url }}" class="btn download-btn">Download .zip</a>
                 <a href="{{ site.github.tar_url }}" class="btn download-btn">Download .tar.gz</a>
+                <!-- in place of the two buttons on narrow screens -->
+                <details class="more-downloads">
+                    <summary>{% if site.github.is_project_page %}More downloads{% else %}Downloads{% endif %} {% include icon.html name="chevron" %}</summary>
+                    <a href="{{ site.github.zip_url }}">Download .zip</a>
+                    <a href="{{ site.github.tar_url }}">Download .tar.gz</a>
+                </details>
                 {% endif %}
             </div>
             {% endif %}
@@ -163,6 +169,7 @@
     <script>
         // the theme itself is loaded and applied in the head
         const themeBtn = document.getElementById("toggle-theme-btn");
+        const themeChoices = document.querySelectorAll('.theme-choices button'); // in the top bar's menu
         {% unless _show_top_bar %}
         const themeIcons = { light: '☀️', dark: '🌙', auto: '🌗' };
         {% endunless %}
@@ -178,21 +185,45 @@
                 themeBtn.setAttribute('aria-label', 'Theme: ' + currentTheme);
             }
 
+            themeChoices.forEach(btn => btn.setAttribute('aria-pressed', btn.value === currentTheme));
+
             document.dispatchEvent(new CustomEvent('themechange', { detail: { theme: currentTheme } }));
         }
 
-        function toggleTheme() {
-            currentTheme = themeStates[(themeStates.indexOf(currentTheme) + 1) % themeStates.length];
+        function setTheme(theme) {
+            currentTheme = theme;
             saveTheme(currentTheme);
             applyTheme(currentTheme);
             updateTheme();
         }
 
+        function toggleTheme() {
+            setTheme(themeStates[(themeStates.indexOf(currentTheme) + 1) % themeStates.length]);
+        }
+
         if (themeBtn) // if in the top bar, or in a footer that isn't hidden
             themeBtn.addEventListener('click', toggleTheme);
 
-        // show the saved theme on the button and announce it on page load
+        themeChoices.forEach(btn => btn.addEventListener('click', () => setTheme(btn.value)));
+
+        // show the saved theme on the buttons and announce it on page load
         updateTheme();
+    </script>
+    {% endif %}
+    {% if _show_top_bar and site.nav.size > 0 %}
+    <script>
+        // a block, to keep its names out of the site's own scripts
+        {
+            const menu = document.getElementById('top-bar-menu');
+
+            document.getElementById('open-menu-btn').addEventListener('click', () => menu.showModal());
+
+            menu.addEventListener('click', event => {
+                // the panel fills the menu, so a click on the menu itself is one beside it
+                if (event.target === menu || event.target.closest('a, .close-menu'))
+                    menu.close();
+            });
+        }
     </script>
     {% endif %}
     {% if page.show_copy_button != nil %}
