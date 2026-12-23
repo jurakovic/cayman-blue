@@ -288,7 +288,9 @@
                 : [Math.floor(days / 365), 'year'];
 
             time.title = time.textContent;
-            time.textContent = new Intl.RelativeTimeFormat('en', { numeric: 'auto' }).format(-count, unit);
+            // "today" and "yesterday", but not "last month", which would be the one before this in the calendar
+            const numeric = unit === 'day' ? 'auto' : 'always';
+            time.textContent = new Intl.RelativeTimeFormat('en', { numeric }).format(-count, unit);
         }
     </script>
     {% endif %}
