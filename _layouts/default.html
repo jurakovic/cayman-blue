@@ -133,6 +133,7 @@
 
     <main id="content" class="main-content" role="main">
         {{ content | replace: '<table', '<div class="table-wrapper"><table' | replace: '</table>', '</table></div>' }}
+        {% include page-links.html %}
     </main>
 
     {% if page.show_footer != nil %}
