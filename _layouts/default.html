@@ -30,13 +30,52 @@
     {% if site.dark_theme %}
     <script src="https://cdn.jsdelivr.net/npm/darkreader@4.9.34/darkreader.min.js"></script>
     <script>
-        if (window.DarkReader) { // may be blocked or fail to load
-            DarkReader.auto({
-                brightness: 100,
-                contrast: 90,
-                sepia: 5
-            });
+        // runs in the head, so that the saved theme is applied before the first paint
+        const themeStates = ['light', 'dark', 'auto'];
+        const lsKey = 'currentTheme';
+        const darkReaderOptions = { brightness: 100, contrast: 90, sepia: 5 };
+        let currentTheme = loadTheme();
+
+        function loadTheme() {
+            let value = null;
+            try {
+                value = localStorage.getItem(lsKey);
+            } catch (e) {
+                // storage is blocked, use the default theme
+            }
+
+            if (themeStates.includes(value))
+                return value;
+
+            // before names were saved, the value was an index into themeStates
+            if (/^[0-2]$/.test(value))
+                return themeStates[Number(value)];
+
+            return 'auto';
         }
+
+        function saveTheme(theme) {
+            try {
+                localStorage.setItem(lsKey, theme);
+            } catch (e) {
+                // storage is blocked, the choice lasts only for this page
+            }
+        }
+
+        function applyTheme(theme) {
+            if (!window.DarkReader) // may be blocked or fail to load
+                return;
+
+            if (theme === 'auto') {
+                DarkReader.auto(darkReaderOptions);
+            } else {
+                DarkReader.auto(false); // turn off and stop following the system theme
+                if (theme === 'dark')
+                    DarkReader.enable(darkReaderOptions);
+            }
+        }
+
+        applyTheme(currentTheme);
     </script>
     {% endif %}
 </head>
@@ -87,60 +126,11 @@
     {% endif %}
     {% if site.dark_theme %}
     <script>
+        // the theme itself is loaded and applied in the head
         const themeBtn = document.getElementById("toggle-theme-btn");
-        const themeStates = ['light', 'dark', 'auto'];
         const themeIcons = { light: '☀️', dark: '🌙', auto: '🌗' };
-        const lsKey = 'currentTheme';
-        let currentTheme = loadTheme();
-
-        function loadTheme() {
-            let value = null;
-            try {
-                value = localStorage.getItem(lsKey);
-            } catch (e) {
-                // storage is blocked, use the default theme
-            }
-
-            if (themeStates.includes(value))
-                return value;
-
-            // before names were saved, the value was an index into themeStates
-            if (/^[0-2]$/.test(value))
-                return themeStates[Number(value)];
-
-            return 'auto';
-        }
-
-        function saveTheme(theme) {
-            try {
-                localStorage.setItem(lsKey, theme);
-            } catch (e) {
-                // storage is blocked, the choice lasts only for this page
-            }
-        }
 
         function updateTheme() {
-            if (currentTheme === 'light') {
-                if (window.DarkReader)
-                    DarkReader.disable();
-            } else if (currentTheme === 'dark') {
-                if (window.DarkReader) {
-                    DarkReader.enable({
-                        brightness: 100,
-                        contrast: 90,
-                        sepia: 5
-                    });
-                }
-            } else if (currentTheme === 'auto') {
-                if (window.DarkReader) {
-                    DarkReader.auto({
-                        brightness: 100,
-                        contrast: 90,
-                        sepia: 5
-                    });
-                }
-            }
-
             if (themeBtn) {
                 themeBtn.textContent = 'Theme: ' + themeIcons[currentTheme];
                 themeBtn.setAttribute('aria-label', 'Theme: ' + currentTheme);
@@ -152,13 +142,14 @@
         function toggleTheme() {
             currentTheme = themeStates[(themeStates.indexOf(currentTheme) + 1) % themeStates.length];
             saveTheme(currentTheme);
+            applyTheme(currentTheme);
             updateTheme();
         }
 
         if (themeBtn) // if footer not hidden
             themeBtn.addEventListener('click', toggleTheme);
 
-        // apply the saved theme on page load
+        // show the saved theme on the button and announce it on page load
         updateTheme();
     </script>
     {% endif %}
