@@ -3,6 +3,7 @@
 @import "variables";
 
 // The upper bounds stop just below the next breakpoint, so that only one of the three matches.
+// They are multiplied, not reduced by a fixed length, so that the breakpoints can be in any unit.
 @mixin large {
   @media screen and (min-width: #{$large-breakpoint}) {
     @content;
@@ -10,13 +11,13 @@
 }
 
 @mixin medium {
-  @media screen and (min-width: #{$medium-breakpoint}) and (max-width: #{$large-breakpoint - 0.01em}) {
+  @media screen and (min-width: #{$medium-breakpoint}) and (max-width: #{$large-breakpoint * 0.9999}) {
     @content;
   }
 }
 
 @mixin small {
-  @media screen and (max-width: #{$medium-breakpoint - 0.01em}) {
+  @media screen and (max-width: #{$medium-breakpoint * 0.9999}) {
     @content;
   }
 }
