@@ -14,4 +14,14 @@
   --link-color: #1e6bb8;
   --link-underline-color: rgba(30, 107, 184, 0.4);
   --border-color: #d4dde8;
+
+  // Syntax highlighting, the colors of Rouge's GitHub theme
+  --syntax-keyword-color: #cf222e;
+  --syntax-string-color: #0a3069;
+  --syntax-constant-color: #0550ae;
+  --syntax-function-color: #8250df;
+  --syntax-tag-color: #116329;
+  --syntax-name-color: #953800;
+  --syntax-deleted-bg-color: #ffebe9;
+  --syntax-inserted-bg-color: #dafbe1;
 }
