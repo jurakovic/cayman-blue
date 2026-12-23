@@ -1,0 +1,18 @@
+<div class="hero{% if _toc != "" %} hero-wide{% endif %}">
+    <h1 class="project-name">{{ page.title | default: site.title | default: site.github.repository_name }}</h1>
+    <p class="project-tagline">{{ page.description | default: site.description | default: site.github.project_tagline }}</p>
+    {% assign _zip_url = nil %}
+    {% if site.show_downloads %}
+      {% assign _zip_url = site.github.zip_url %}
+    {% endif %}
+    {% if site.github.is_project_page or _zip_url %}
+    <div class="page-actions">
+        {% if site.github.is_project_page %}
+        <a href="{{ site.github.repository_url }}" class="btn btn-primary">{% include icon.html name="code" %}View on GitHub</a>
+        {% endif %}
+        {% if _zip_url %}
+        <a href="{{ _zip_url }}" class="btn">{% include icon.html name="download" %}Download .zip</a>
+        {% endif %}
+    </div>
+    {% endif %}
+</div>

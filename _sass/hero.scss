@@ -1,0 +1,53 @@
+// The header of the landing layout, with the top bar in it if there is one.
+.hero-header {
+  color: var(--header-text-color);
+  background-color: var(--header-bg-color);
+  background-image: linear-gradient(120deg, var(--header-bg-color-secondary), var(--header-bg-color));
+
+  .top-bar {
+    background: none; // The header's goes on behind it.
+  }
+}
+
+.hero {
+  @include column($padding-top: 2.5rem, $padding-bottom: 3rem);
+
+  word-wrap: break-word;
+
+  .project-name {
+    line-height: 1.2;
+  }
+
+  .project-tagline {
+    margin: 0.75rem 0 0;
+  }
+
+  .btn {
+    border-color: rgba(255, 255, 255, 0.45);
+  }
+
+  .btn-primary {
+    font-weight: bold;
+    color: var(--header-bg-color);
+    background-color: var(--header-text-color);
+    border-color: var(--header-text-color);
+
+    &:hover {
+      background-color: var(--tagline-color);
+      border-color: var(--tagline-color);
+    }
+
+    &:focus-visible {
+      outline-color: var(--header-text-color); // The text's color is the header's own.
+    }
+  }
+}
+
+// Next to a table of contents, as wide as the text and the list together.
+.hero-wide {
+  @include large {
+    max-width: 65rem;
+    padding-right: 2rem;
+    padding-left: 2rem;
+  }
+}

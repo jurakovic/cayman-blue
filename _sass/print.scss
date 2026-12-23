@@ -12,7 +12,8 @@
     display: none;
   }
 
-  .page-header {
+  .page-header,
+  .hero-header {
     color: var(--text-color);
     background: none;
   }
@@ -22,11 +23,13 @@
   }
 
   .page-intro,
+  .hero,
   .main-content {
     max-width: none;
   }
 
-  .page-intro {
+  .page-intro,
+  .hero {
     margin-bottom: 1.25rem;
   }
 

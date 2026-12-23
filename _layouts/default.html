@@ -99,7 +99,14 @@
     {% if _show_toc %}
       {% capture _toc %}{% include toc-links.html %}{% endcapture %}
     {% endif %}
-    {% if _show_top_bar %}
+    {% if layout.show_hero %}
+    <header class="hero-header" role="banner">
+        {% if _show_top_bar %}
+        {% include top-bar.html %}
+        {% endif %}
+        {% include hero.html %}
+    </header>
+    {% elsif _show_top_bar %}
     <header role="banner">
         {% include top-bar.html %}
     </header>
@@ -120,7 +127,7 @@
     {% if _toc != "" %}
     <div class="page-columns">
     {% endif %}
-    {% if _show_top_bar and _show_header %}
+    {% if _show_top_bar and _show_header and layout.show_hero != true %}
     <div class="page-intro">
         <h1 class="project-name">{{ page.title | default: site.title | default: site.github.repository_name }}</h1>
         <p class="project-tagline">{{ page.description | default: site.description | default: site.github.project_tagline }}</p>

@@ -299,6 +299,23 @@
   }
 }
 
+// The row of buttons below the title, also on a landing page. Above .page-intro, which hides some of them on narrow
+// screens.
+.page-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.25rem;
+
+  .btn {
+    display: flex;
+    gap: 0.5em;
+    align-items: center;
+    justify-content: center;
+    margin: 0;
+  }
+}
+
 .page-intro {
   @include column($padding-bottom: 0);
 
@@ -327,11 +344,6 @@
   }
 
   .btn {
-    display: flex;
-    gap: 0.5em;
-    align-items: center;
-    justify-content: center;
-    margin: 0;
     color: var(--link-color);
     background-color: transparent;
     border-color: var(--border-color);
@@ -363,13 +375,6 @@
       display: none;
     }
   }
-}
-
-.page-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.75rem;
-  margin-top: 1.25rem;
 }
 
 .more-downloads {
