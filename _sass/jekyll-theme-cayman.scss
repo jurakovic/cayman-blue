@@ -68,7 +68,7 @@ a {
 
 a:focus-visible,
 .btn:focus-visible {
-  // The text's color stands out on the page and on the header, and Dark Reader keeps it that way.
+  // The text's color stands out on the page and on the header.
   outline: 2px solid currentColor;
   outline-offset: 2px;
 }
@@ -425,7 +425,7 @@ a:focus-visible,
   cursor: pointer;
 
   &:focus-visible {
-    // Inside, in the text's color: Dark Reader would darken a white one around it.
+    // Inside, as the text's color may not stand out on the footer around it.
     outline: 2px solid currentColor;
     outline-offset: -3px;
   }

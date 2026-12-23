@@ -1,5 +1,7 @@
 // The colors are custom properties, so that a site can use them, or set its own, in its CSS.
 :root {
+  color-scheme: light;
+
   // Header and footer
   --header-bg-color-secondary: #155799;
   --header-bg-color: #18276c;
@@ -24,4 +26,45 @@
   --syntax-name-color: #953800;
   --syntax-deleted-bg-color: #ffebe9;
   --syntax-inserted-bg-color: #dafbe1;
+}
+
+// Leaves out the colors that are the same in both themes.
+@mixin dark-colors {
+  color-scheme: dark;
+
+  // Header and footer
+  --header-bg-color-secondary: #14305e;
+  --header-bg-color: #0f1d45;
+
+  // Page
+  --background-color: #0e1626;
+  --code-bg-color: #162135;
+  --text-color: #d5deea;
+  --muted-text-color: #93a3b8;
+  --link-color: #7ab4f5;
+  --link-underline-color: rgba(122, 180, 245, 0.4);
+  --border-color: #26344d;
+
+  // Syntax highlighting
+  --syntax-keyword-color: #ff7b72;
+  --syntax-string-color: #a5d6ff;
+  --syntax-constant-color: #79c0ff;
+  --syntax-function-color: #d2a8ff;
+  --syntax-tag-color: #7ee787;
+  --syntax-name-color: #ffa657;
+  --syntax-deleted-bg-color: #67060c;
+  --syntax-inserted-bg-color: #033a16;
+}
+
+// The layout sets data-theme only when the dark theme is enabled. A page is always printed in the light colors.
+@media screen {
+  :root[data-theme="dark"] {
+    @include dark-colors;
+  }
+}
+
+@media screen and (prefers-color-scheme: dark) {
+  :root[data-theme="auto"] {
+    @include dark-colors;
+  }
 }

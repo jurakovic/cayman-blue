@@ -21,10 +21,31 @@ Key differences ([compare](https://github.com/jurakovic/cayman-blue/compare/mast
 |--------|------|---------|-------------|
 | `show_header` | Boolean | `true` | Controls visibility of the page header |
 | `show_footer` | Boolean | `true` | Controls visibility of the page footer |
-| `dark_theme` | Boolean | `false` | Enables dark theme support via [Dark Reader](https://github.com/darkreader/darkreader?tab=readme-ov-file#using-dark-reader-on-a-website) |
+| `dark_theme` | Boolean | `false` | Enables a dark theme and a button in the footer that switches between light, dark and auto (the system's setting) |
 | `target_blank` | Array | `[]` | Controls which links open in new tab* (`target="_blank"`). Values: `header`, `main`, `footer` |
 
 > \* Links that point to the same host will always open in the same tab, as do `mailto:`, `tel:` and other non-web links
+
+The dark theme changes only the theme's own colors. For the colors a site adds, use the custom properties of [`_sass/colors.scss`](_sass/colors.scss), which have a value for each theme, or set dark ones the way the theme does:
+
+```css
+.note {
+  color: var(--text-color);
+  background-color: #fff4d6;
+}
+
+@media screen {
+  :root[data-theme="dark"] .note {
+    background-color: #4a3a10;
+  }
+}
+
+@media screen and (prefers-color-scheme: dark) {
+  :root[data-theme="auto"] .note {
+    background-color: #4a3a10;
+  }
+}
+```
 
 #### Example Configuration
 

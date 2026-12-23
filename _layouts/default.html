@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="{{ site.lang | default: "en-US" }}">
+<html lang="{{ site.lang | default: "en-US" }}"{% if site.dark_theme %} data-theme="auto"{% endif %}>
 <head>
     <meta charset="UTF-8">
     {% assign _site_title = site.title | default: site.github.repository_name %}
@@ -7,6 +7,10 @@
     <title>{{ _page_title }}{% if _site_title and _page_title != _site_title %} · {{ _site_title }}{% endif %}</title>
     {% seo title=false %}
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    {% if site.dark_theme %}
+    <!-- first, as a browser takes the first one whose media matches -->
+    <meta name="theme-color" content="#0e1626" media="(prefers-color-scheme: dark)">
+    {% endif %}
     <meta name="theme-color" content="#18276c">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <link rel="stylesheet" href="{{ '/assets/css/style.css?v=' | append: site.github.build_revision | relative_url }}">
@@ -28,12 +32,10 @@
     <meta name="msapplication-TileColor" content="#18276c">
     {% include head-extras.html %}
     {% if site.dark_theme %}
-    <script src="https://cdn.jsdelivr.net/npm/darkreader@4.9.34/darkreader.min.js"></script>
     <script>
         // runs in the head, so that the saved theme is applied before the first paint
         const themeStates = ['light', 'dark', 'auto'];
         const lsKey = 'currentTheme';
-        const darkReaderOptions = { brightness: 100, contrast: 90, sepia: 5 };
         let currentTheme = loadTheme();
 
         function loadTheme() {
@@ -63,16 +65,10 @@
         }
 
         function applyTheme(theme) {
-            if (!window.DarkReader) // may be blocked or fail to load
-                return;
+            document.documentElement.dataset.theme = theme;
 
-            if (theme === 'auto') {
-                DarkReader.auto(darkReaderOptions);
-            } else {
-                DarkReader.auto(false); // turn off and stop following the system theme
-                if (theme === 'dark')
-                    DarkReader.enable(darkReaderOptions);
-            }
+            const themeColorMedia = { light: 'not all', dark: 'all', auto: '(prefers-color-scheme: dark)' };
+            document.querySelector('meta[name="theme-color"][media]').media = themeColorMedia[theme];
         }
 
         applyTheme(currentTheme);
