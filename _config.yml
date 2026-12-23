@@ -3,7 +3,7 @@ description: A live demo of the Cayman Blue theme and its configuration options
 author: jurakovic
 
 # the theme is pinned to one commit, so that the demo changes only when this line does
-remote_theme: jurakovic/cayman-blue@1780b9da0408a68eca9ac83b47f69fb5095a392a
+remote_theme: jurakovic/cayman-blue@688aa24d595db6752f1925e31ffe59ce60611e2f
 
 plugins:
   - jekyll-remote-theme
