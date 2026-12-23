@@ -2,7 +2,9 @@
 <html lang="{{ site.lang | default: "en-US" }}">
 <head>
     <meta charset="UTF-8">
-    <title>{{ page.title | default: site.title | default: site.github.repository_name }}</title>
+    {% assign _site_title = site.title | default: site.github.repository_name %}
+    {% assign _page_title = page.title | default: _site_title %}
+    <title>{{ _page_title }}{% if _site_title and _page_title != _site_title %} · {{ _site_title }}{% endif %}</title>
     {% seo title=false %}
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#18276c">
@@ -90,7 +92,7 @@
     {% if _show_header %}
     <header class="page-header" role="banner">
         <h1 class="project-name">{{ page.title | default: site.title | default: site.github.repository_name }}</h1>
-        <h2 class="project-tagline">{{ page.description | default: site.description | default: site.github.project_tagline }}</h2>
+        <p class="project-tagline">{{ page.description | default: site.description | default: site.github.project_tagline }}</p>
         {% if site.github.is_project_page %}
         <a href="{{ site.github.repository_url }}" class="btn">View on GitHub</a>
         {% endif %}
@@ -102,7 +104,7 @@
     {% endif %}
 
     <main id="content" class="main-content" role="main">
-        {{ content }}
+        {{ content | replace: '<table', '<div class="table-wrapper"><table' | replace: '</table>', '</table></div>' }}
     </main>
 
     {% if page.show_footer != nil %}

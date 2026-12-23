@@ -10,7 +10,7 @@ Key differences ([compare](https://github.com/jurakovic/cayman-blue/compare/mast
 
 - fixed Google Analytics scripts
 - changed style (colors, fonts, sizes, paddings etc.)
-- changed `<title>` tag (removed repository description)
+- changed `<title>` tag (page and site title, without repository description)
 - added favicon (non-customizable)
 - changed footer content (non-customizable)
 - added new configuration options (see below)
