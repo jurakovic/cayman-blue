@@ -1,4 +1,4 @@
-// The header of the landing layout, with the top bar in it if there is one.
+// The header of the landing layout, with the top bar in it if there is one, and the cards below it.
 .hero-header {
   color: var(--header-text-color);
   background-color: var(--header-bg-color);
@@ -61,6 +61,55 @@
     background-color: rgba(255, 255, 255, 0.12);
     border-radius: 1rem;
   }
+}
+
+.feature-cards {
+  padding: 0; // For print, which has none of the column's paddings.
+
+  @include column($padding-top: 0, $padding-bottom: 0);
+
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(10.5rem, 1fr));
+  gap: 0.75rem;
+  margin-top: -1.75rem; // Over the header's edge.
+  list-style: none;
+
+  @include small {
+    grid-template-columns: 1fr;
+  }
+
+  li {
+    min-width: 0; // A long word wraps instead of widening the card.
+    padding: 1rem;
+    word-wrap: break-word;
+    background-color: var(--background-color);
+    border: 1px solid var(--border-color);
+    border-radius: 0.6rem;
+    box-shadow: 0 0.5rem 1.4rem rgba(20, 30, 50, 0.1);
+  }
+
+  h2 {
+    margin: 0;
+    font-size: 1rem;
+  }
+
+  p {
+    margin: 0.25rem 0 0;
+    font-size: 0.85rem;
+    color: var(--muted-text-color);
+  }
+}
+
+.feature-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  margin-bottom: 0.75rem;
+  color: var(--link-color);
+  background-color: var(--code-bg-color);
+  border-radius: 0.4rem;
 }
 
 // Next to a table of contents, as wide as the text and the list together.

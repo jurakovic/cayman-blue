@@ -106,6 +106,9 @@
         {% endif %}
         {% include hero.html %}
     </header>
+    {% if page.features.size > 0 %}
+    {% include feature-cards.html %}
+    {% endif %}
     {% elsif _show_top_bar %}
     <header role="banner">
         {% include top-bar.html %}

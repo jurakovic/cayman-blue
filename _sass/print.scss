@@ -25,6 +25,7 @@
 
   .page-intro,
   .hero,
+  .feature-cards,
   .main-content {
     max-width: none;
   }
@@ -32,6 +33,15 @@
   .page-intro,
   .hero {
     margin-bottom: 1.25rem;
+  }
+
+  .feature-cards {
+    margin: 0 0 1.25rem;
+
+    li {
+      break-inside: avoid;
+      box-shadow: none;
+    }
   }
 
   .main-content {

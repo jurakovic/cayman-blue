@@ -126,7 +126,22 @@ github:
     spdx_id: MIT
 ```
 
-For an index page that GitHub Pages makes from a `README.md` without front matter, set the layout in `_config.yml`:
+The page can also have cards with the project's features, at the lower edge of the hero. They are listed under `features`, each with a `title` and a `text`, both plain text, and an optional `icon`, one of the names in [`_includes/icon.html`](_includes/icon.html):
+
+```
+---
+layout: landing
+features:
+  - title: Fast
+    text: Starts before you notice
+    icon: bolt
+  - title: Configurable
+    text: Every option in one file
+    icon: sliders
+---
+```
+
+For an index page that GitHub Pages makes from a `README.md` without front matter, set the layout, and any `features`, in `_config.yml`:
 
 ```
 defaults:
