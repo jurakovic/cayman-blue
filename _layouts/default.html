@@ -78,7 +78,7 @@
     {% if _show_footer %}
     <footer class="site-footer">
         {% if site.dark_theme %}
-        <a id="toggle-theme-btn" class="toggle-theme">Theme: 🌗</a>
+        <button type="button" id="toggle-theme-btn" class="toggle-theme" aria-label="Theme: auto">Theme: 🌗</button>
         {% endif %}
         <a href="https://jurakovic.github.io">Projects</a>
         ·
@@ -89,6 +89,7 @@
     <script>
         const themeBtn = document.getElementById("toggle-theme-btn");
         const themeStates = ['light', 'dark', 'auto'];
+        const themeIcons = { light: '☀️', dark: '🌙', auto: '🌗' };
         const lsKey = 'currentTheme';
         let currentTheme = loadTheme();
 
@@ -125,7 +126,6 @@
                 if (themeBtn) {
                     themeBtn.style.color = '#2a2c2e';
                     themeBtn.style.backgroundColor = 'white';
-                    themeBtn.innerHTML = 'Theme: ☀️';
                 }
             } else if (currentTheme === 'dark') {
                 if (window.DarkReader) {
@@ -135,8 +135,6 @@
                         sepia: 5
                     });
                 }
-                if (themeBtn)
-                    themeBtn.innerHTML = 'Theme: 🌙';
             } else if (currentTheme === 'auto') {
                 if (window.DarkReader) {
                     DarkReader.auto({
@@ -145,8 +143,11 @@
                         sepia: 5
                     });
                 }
-                if (themeBtn)
-                    themeBtn.innerHTML = 'Theme: 🌗';
+            }
+
+            if (themeBtn) {
+                themeBtn.textContent = 'Theme: ' + themeIcons[currentTheme];
+                themeBtn.setAttribute('aria-label', 'Theme: ' + currentTheme);
             }
 
             document.dispatchEvent(new CustomEvent('themechange', { detail: { theme: currentTheme } }));
